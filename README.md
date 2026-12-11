@@ -1,6 +1,6 @@
 # The Fadnavis years
 
-An interactive website showing 22 projects and schemes from Devendra Fadnavis's terms as Chief Minister of Maharashtra (2014–2019, and since December 2024), including work started in one term and opened in another.
+An interactive website showing projects in Maharashtra from Devendra Fadnavis's terms as Chief Minister (2014–2019, and since December 2024): 21 state projects and schemes, and 8 Government of India projects in the state from the same years. Every Centre project is labelled as such, and the **Government of India** filter shows them on their own.
 
 It uses the style of a music-discovery app:
 
@@ -29,6 +29,8 @@ Photos load from Wikimedia Commons and are cropped to fit. Projects without a fr
 | Nagpur Metro | [Shankar Nagar Metro Station, Nagpur](https://commons.wikimedia.org/wiki/File:Shankar_Nagar_Metro_Station,_Nagpur,_India.jpg) | Amitbalani | CC0 |
 | Pune Metro | [PMC metro station and Shivaji Bridge](https://commons.wikimedia.org/wiki/File:PMC_metro_station,_Pune_metro_and_Shivaji_Bridge_illuminated.jpg) | DesiBoy101 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Navi Mumbai Airport | [Navi Mumbai Airport](https://commons.wikimedia.org/wiki/File:Navi_Mumbai_Airport_(96252).jpg) | Suraj Digrase | CC0 |
+| Vande Bharat trains | [Jalna Mumbai CSMT Vande Bharat Express at Jalna](https://commons.wikimedia.org/wiki/File:Jalna_Mumbai_CSMT_Vande_Bharat_Express_at_Jalna.jpg) | Kushal Kumar Jain | CC0 |
+| JNPT fourth container terminal | [JNPT Port container handling](https://commons.wikimedia.org/wiki/File:JNPT_Port_container_handling.jpg) | Ccmarathe | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Wainganga–Nalganga link | [Gosekhurd Project (Dam)](https://commons.wikimedia.org/wiki/File:Gosekhurd_Project(Dam),_Tah.Pauni,_Bhandara,_India._-_panoramio.jpg) | Kailash Mohankar | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 
 ## Sources and disclaimer
