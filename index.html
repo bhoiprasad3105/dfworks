@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fadnavis government projects</title>
-<meta name="claude:search" content="An interactive explorer of 22 projects and schemes from Devendra Fadnavis's terms as Chief Minister of Maharashtra, 2014–2019 and since December 2024. Projects appear as illustrated discs in a 3D stack you scroll; tapping the front disc opens a constellation of connected projects, and a waveform-style timeline marks when each began. Dark, music-app style project browser with sourced facts, milestones and status.">
+<meta name="claude:search" content="An interactive explorer of 22 projects and schemes from Devendra Fadnavis's terms as Chief Minister of Maharashtra, 2014–2019 and since December 2024. Projects appear as illustrated discs in a 3D stack you scroll, ordered by date; tapping the front disc opens a constellation of connected projects. Dark, music-app style project browser with sourced facts, milestones and status.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
@@ -134,30 +134,16 @@ button{font:inherit;color:inherit}
 
 <style>
 .bar{padding:6px 18px 16px;flex:none}
-.bt{display:flex;align-items:flex-end;gap:12px;margin-bottom:8px}
+.bt{display:flex;align-items:flex-end;gap:12px;border-top:1px solid var(--line);padding-top:12px}
 .bt h2{margin:0;font-size:clamp(20px,2.4vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bt .w{margin-left:auto;white-space:nowrap;color:#d8d4da;font-size:15px;padding-bottom:2px;display:flex;align-items:center;gap:8px}
 .inf{width:22px;height:22px;border-radius:6px;border:1.5px solid #8f8a92;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;background:none;cursor:pointer;padding:0;margin-bottom:4px}
-.wv{display:flex;align-items:center;gap:10px;background:#18171a;border-radius:16px;padding:10px 10px 8px 14px}
-.wbox{position:relative;flex:1;height:64px}
-.wbox canvas{position:absolute;left:0;top:0;width:100%;height:44px;cursor:pointer;touch-action:none}
-.seg{position:absolute;top:48px;height:16px;overflow:hidden;font-size:13px;line-height:16px;color:var(--mute);white-space:nowrap;border-top:2px solid #444;padding-top:1px}
-.seg.cm{border-color:var(--acc);color:#e9e5ea}
-.seg.dy{border-top-style:dashed}
-.play{width:44px;height:44px;border-radius:50%;border:0;background:#2a282c;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
-.play:hover{background:#38353a}
 </style>
   <div class="bar">
     <div class="bt">
       <h2 class="disp" id="bTitle">&nbsp;</h2>
       <button class="inf" id="infBtn" aria-label="Show details">i</button>
       <span class="w" id="bWhen"></span>
-    </div>
-    <div class="wv">
-      <div class="wbox" id="wbox">
-        <canvas id="wave" aria-label="Timeline from 2014 to today. Bright bars are months as Chief Minister. Click to jump to the project nearest that date."></canvas>
-      </div>
-      <button class="play" id="play" aria-label="Play through projects"><svg id="playIco" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3.5v11l9-5.5z" fill="#fff"/></svg></button>
     </div>
   </div>
 </main>
@@ -471,7 +457,7 @@ function setFilter(f){
   const keep=sel;list=P.filter(match);
   P.forEach(p=>p.el.style.display=match(p)?"":"none");
   let i=list.findIndex(p=>p===keep);if(i<0)i=0;
-  pos=tgt=i;if(view==="graph")closeGraph();renderIndex();select(list[i]);drawWave();
+  pos=tgt=i;if(view==="graph")closeGraph();renderIndex();select(list[i]);
 }
 $("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){stopAuto();setFilter(b.dataset.f)}});
 
@@ -503,7 +489,6 @@ ${p.note?`<h4>Worth knowing</h4><p class="note">${esc(p.note)}</p>`:""}
 <h4>Connected projects</h4><div class="cx">${p.nb.map(id=>`<button data-id="${id}"><img alt="" src="${BY[id].img}">${esc(BY[id].n)}</button>`).join("")}</div>
 <h4>Sources</h4><ol class="srcs">${p.src.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ol>
 <p class="fine">Independent, unofficial compilation. Not affiliated with the Government of Maharashtra or any party.</p>`;
-  wTarget=mIdx(p.k);if(!waveRAF)waveRAF=requestAnimationFrame(waveTick);
 }
 $("detail").addEventListener("click",e=>{const b=e.target.closest(".cx button");if(b){stopAuto();goTo(BY[b.dataset.id])}});
 $("infBtn").onclick=()=>{const d=$("detail");if(innerWidth<760)d.scrollIntoView({behavior:"smooth"});else{d.scrollTop=0;d.focus?.()}};
@@ -519,7 +504,7 @@ let W=0,H=0,D=180,cy=0;
 function measure(){W=stage.clientWidth;H=stage.clientHeight;D=Math.max(130,Math.min(240,W*.5,H*.36));cy=H*.47;
   P.forEach(p=>{const s=p.el.style;s.width=s.height=D+"px";s.marginLeft=-D/2+"px";s.top=cy-D/2+"px"});
   stack.style.perspectiveOrigin=`50% ${cy}px`;
-  layoutGraph(true);drawWave();}
+  layoutGraph(true);}
 function place(d){const a=Math.abs(d),s=Math.sign(d);let y,an,sc;
   if(a<1){y=d*D*.62;an=-d*68;sc=1-a*.2}else{const k=a-1;y=s*(D*.62+D*.15*k-D*.003*k*k);an=-s*Math.min(68+k*2.5,82);sc=.8-k*.012}
   return[y,an,sc,a]}
@@ -593,40 +578,7 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Escape"){if(view==="graph")closeGraph();$("side").classList.remove("open")}
 });
 
-/* ---------- timeline waveform ---------- */
-const T0=new Date(2014,9,1),NM=(now.getFullYear()-2014)*12+now.getMonth()-9+1;
-const mIdx=k=>{const d=pd(k);return Math.max(0,Math.min(NM-1,(d.getFullYear()-2014)*12+d.getMonth()-9))};
-const mDate=i=>new Date(2014,9+i,15);
-const HT=[];{const r=rnd(77);const bumps=[];P.forEach(p=>p.ms.forEach(([d])=>bumps.push(mIdx(d))));
-  for(let i=0;i<NM;i++){let h=.16+r()*.16;bumps.forEach(b=>{h+=.42*Math.exp(-((i-b)**2)/3.2)});const rl=role(mDate(i));if(rl!=="cm")h*=.6;HT.push(Math.min(1,h))}}
-const cv=$("wave");let wPos=0,wTarget=0,waveRAF=0;
-function drawWave(){
-  const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);
-  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(44*dpr)}
-  const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,44);
-  const bw=r.width/NM,gap=bw>3?1:.5;
-  for(let i=0;i<NM;i++){const rl=role(mDate(i)),h=Math.max(2,HT[i]*36);
-    x.fillStyle=rl==="cm"?(i<=wPos?"#ffffff":"rgba(255,255,255,.4)"):rl==="dy"?"rgba(255,255,255,.2)":"rgba(255,255,255,.1)";
-    x.fillRect(i*bw,(40-h)/2,Math.max(1,bw-gap),h)}
-  list.forEach(p=>{const i=mIdx(p.k);x.fillStyle=SEC[p.s][1];x.fillRect(i*bw+bw/2-1.5,41,3,3)});
-  const px=(wPos+.5)*bw;x.fillStyle="#ff3b5c";x.fillRect(px-1,0,2,40);x.beginPath();x.arc(px,3,3.5,0,7);x.fill();
-}
-function waveTick(){wPos+=(wTarget-wPos)*.18;if(Math.abs(wTarget-wPos)<.01)wPos=wTarget;drawWave();waveRAF=wPos===wTarget?0:requestAnimationFrame(waveTick)}
-{const seg=[[new Date(2014,9,31),new Date(2019,10,12),"Term I","cm"],[new Date(2022,5,30),new Date(2024,11,5),"Dy CM","dy"],[new Date(2024,11,5),now,"Term III","cm"]];
- const fx=d=>((d.getFullYear()-2014)*12+d.getMonth()-9+d.getDate()/31)/NM*100;
- $("wbox").insertAdjacentHTML("beforeend",seg.map(([a,b,l,c])=>`<span class="seg ${c}" style="left:${fx(a).toFixed(2)}%;width:${(fx(b)-fx(a)).toFixed(2)}%">${l}</span>`).join(""));}
-let scrub=false;
-function scrubAt(e){const r=cv.getBoundingClientRect();const i=(e.clientX-r.left)/r.width*NM;let best=null,bd=1e9;list.forEach(p=>{const d=Math.abs(mIdx(p.k)-i);if(d<bd){bd=d;best=p}});if(best)goTo(best)}
-cv.addEventListener("pointerdown",e=>{stopAuto();scrub=true;cv.setPointerCapture(e.pointerId);scrubAt(e)});
-cv.addEventListener("pointermove",e=>{if(scrub)scrubAt(e)});
-cv.addEventListener("pointerup",()=>scrub=false);
-
-/* ---------- autoplay ---------- */
-const ICP='<path d="M5 3.5v11l9-5.5z" fill="#fff"/>',ICS='<rect x="4" y="3.5" width="3.5" height="11" fill="#fff"/><rect x="10.5" y="3.5" width="3.5" height="11" fill="#fff"/>';
-function stopAuto(){if(auto){clearInterval(auto);auto=null;$("playIco").innerHTML=ICP;$("play").setAttribute("aria-label","Play through projects")}}
-$("play").onclick=()=>{if(auto){stopAuto();return}
-  const adv=()=>{if(view==="stack")tgt=(Math.round(tgt)+1)%list.length;else{const i=list.indexOf(gc);focus(list[(i+1)%list.length])}};
-  adv();auto=setInterval(adv,2600);$("playIco").innerHTML=ICS;$("play").setAttribute("aria-label","Pause")};
+function stopAuto(){}
 
 /* ---------- sources overlay ---------- */
 $("ovList").innerHTML=P.map(p=>`<h3>${esc(p.n)}</h3><ol class="srcs">${p.src.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ol>`).join("")+`<h3>Terms in office</h3><ol class="srcs"><li><a href="https://www.deccanherald.com/india/maharashtra/devendra-fadnavis-crosses-key-political-milestone-becomes-third-longest-serving-chief-minister-of-maharashtra-4071997" target="_blank" rel="noopener">Deccan Herald</a></li><li><a href="https://www.oneindia.com/list-of-chief-ministers-of-maharashtra/" target="_blank" rel="noopener">OneIndia, list of chief ministers</a></li></ol>`;
@@ -642,7 +594,7 @@ function loop(t){const dt=Math.min(64,t-last);last=t;const f=RM?1:1-Math.pow(1-.
   if(view==="graph"||P.some(p=>p.cur.o>.01)){if(!dn){gx*=1-f*.35;gy*=1-f*.35}renderGraph(t,f)}
   requestAnimationFrame(loop)}
 const ro=new ResizeObserver(measure);ro.observe(stage);
-renderIndex();measure();{const i=Math.max(0,list.indexOf(BY.samruddhi));pos=tgt=i;select(list[i])}wPos=wTarget;drawWave();requestAnimationFrame(loop);
+renderIndex();measure();{const i=Math.max(0,list.indexOf(BY.samruddhi));pos=tgt=i;select(list[i])}requestAnimationFrame(loop);
 }
 </script>
 </body>

@@ -6,7 +6,6 @@ It uses the style of a music-discovery app:
 
 - **Disc stack:** each project is an illustrated disc in a 3D stack, ordered by date. Drag, scroll or use the arrow keys to move through it.
 - **Connections view:** tap the front disc to see the projects linked to it (shared region, network or purpose). Tap any linked disc to follow the thread.
-- **Timeline:** the waveform runs from 2014 to today. Bright bars are months when Fadnavis was Chief Minister, and the pink playhead marks the selected project. Click it to jump, or press play to step through every project.
 - **Details:** milestones (marked by whether he was CM, Deputy CM or neither at the time), key figures, who builds or runs the project, notes and sources.
 
 ## Run it
