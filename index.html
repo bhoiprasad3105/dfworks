@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,20 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
-<script>try{const t=localStorage.getItem("fy-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const t=localStorage.getItem("fy-theme-v2");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 /* VOICE  occasion: a night-time music app, confident and quiet; facts stay plain
    IDEA   a record-crate explorer: each project is a pressed disc, the term is the track's waveform
    PICTURE the 3D disc stack (and its constellation view) fills the centre, drawn live
-   COLOUR warm paper ground and dark ink by default (dark theme on a toggle), signal pink for "as Chief Minister"; sector hues only on discs
+   COLOUR deep navy ground and pale ink by default (clean white on a toggle), signal pink for "as Chief Minister"; sector hues only on discs
    TYPE   Archivo wide 800 italic for names, Archivo 400 for text
    LAYOUT laptop: index | stage + timeline | facts. 720px: stage | facts. phone: stage, timeline, facts stacked */
-:root,[data-theme=light]{color-scheme:light;--bg:#f5f1ea;--bg2:#ebe5dc;--sel:#e4ddd2;--ink:#1c1a1d;--ink2:#3d383e;--mute:#6b6469;--line:#dcd4c9;--line2:#b9b0a6;--dot:#a39a91;--acc:#e3264d;
-  --plate:#d9d1c7;--plate2:#b3a99f;--fade:#efe9e0;--shk:.75;--discbg:#e4ddd2;--edge:#1c1a1d;--edgek:1.6;--ring:#fff;--ringsh:rgba(70,45,30,.28);--glowa:.22;--scrim:rgba(40,32,26,.45);--sideSh:rgba(60,40,30,.18);
-  --b1:#c9c0b5;--b2:#a49a90;--b3:#1c1a1d;--b4:#f5f1ea}
-[data-theme=dark]{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--sel:#1d1b1f;--ink:#f4f2f3;--ink2:#d8d4da;--mute:#a19ca3;--line:#2a282c;--line2:#57525a;--dot:#6a656d;--acc:#ff3b5c;
-  --plate:#d6d2d8;--plate2:#8f8a92;--fade:#000;--shk:1;--discbg:#222;--edge:#fff;--edgek:1;--ring:rgba(255,255,255,.85);--ringsh:rgba(0,0,0,.6);--glowa:.15;--scrim:rgba(5,5,6,.82);--sideSh:rgba(0,0,0,.5);
-  --b1:#3a373c;--b2:#59545b;--b3:#f4f2f3;--b4:#0b0b0d}
+:root,[data-theme=dark]{color-scheme:dark;--bg:#16233a;--bg2:#1e2e49;--sel:#253757;--ink:#f1f5fb;--ink2:#d3dcea;--mute:#9fb0c8;--line:#2c3e5c;--line2:#4d6283;--dot:#6c7f9c;--acc:#ff4d6a;
+  --plate:#cfd8e6;--plate2:#8796ad;--fade:#0e1828;--shk:1;--discbg:#22324d;--edge:#fff;--ring:rgba(255,255,255,.85);--ringsh:rgba(0,0,0,.45);--scrim:rgba(8,14,26,.75);--sideSh:rgba(0,0,0,.4);
+  --b1:#3b4f70;--b2:#566c8f;--b3:#f1f5fb;--b4:#16233a}
+[data-theme=light]{color-scheme:light;--bg:#fbfcfe;--bg2:#eef1f6;--sel:#e6ebf2;--ink:#101828;--ink2:#344054;--mute:#667085;--line:#e1e6ee;--line2:#b8c1cf;--dot:#98a2b3;--acc:#e3264d;
+  --plate:#d7dde6;--plate2:#a7b1c0;--fade:#f3f5f9;--shk:.75;--discbg:#e6ebf2;--edge:#101828;--ring:#fff;--ringsh:rgba(16,24,40,.22);--scrim:rgba(16,24,40,.45);--sideSh:rgba(16,24,40,.15);
+  --b1:#c3cbd7;--b2:#98a2b3;--b3:#101828;--b4:#fbfcfe}
 html{transition:background-color .3s}
 .bl1{fill:var(--b1)}.bl2{fill:var(--b2)}.bl3{fill:var(--b3)}.bl4{fill:var(--b4)}.bla{fill:var(--acc)}
 *{box-sizing:border-box;min-width:0}
@@ -670,7 +670,7 @@ const root=document.documentElement;
 function GLOWA(){return root.dataset.theme==="dark"?"26":"38"}
 function syncThm(){const d=root.dataset.theme==="dark";$("thmBtn").setAttribute("aria-label",d?"Switch to light colours":"Switch to dark colours");$("thmBtn").title=d?"Light colours":"Dark colours"}
 syncThm();
-$("thmBtn").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("fy-theme",root.dataset.theme)}catch(e){}syncThm();if(sel)glow.style.background=`radial-gradient(ellipse 60% 45% at 50% 46%, ${SEC[sel.s][1]}${GLOWA()}, transparent 70%)`};
+$("thmBtn").onclick=()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("fy-theme-v2",root.dataset.theme)}catch(e){}syncThm();if(sel)glow.style.background=`radial-gradient(ellipse 60% 45% at 50% 46%, ${SEC[sel.s][1]}${GLOWA()}, transparent 70%)`};
 $("srcBtn").onclick=()=>{$("ov").classList.add("open");$("ovX").focus()};
 $("ovX").onclick=closeOv;$("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
 

@@ -6,7 +6,7 @@ It uses the style of a music-discovery app:
 
 - **Disc stack:** each project is a disc in a 3D stack, ordered by date, showing a real photo where a freely licensed one exists and an original illustration otherwise. Drag, scroll or use the arrow keys to move through it.
 - **Connections view:** tap the front disc to see the projects linked to it (shared region, network or purpose). Tap any linked disc to follow the thread.
-- **Light and dark colours:** the site opens in a light theme; the button beside Sources switches to dark, and the choice is remembered.
+- **Colours:** the site opens in deep navy; the button beside Sources switches to a clean white theme, and the choice is remembered.
 - **Details:** milestones (marked by whether he was CM, Deputy CM or neither at the time), key figures, who builds or runs the project, notes and sources.
 
 ## Run it
