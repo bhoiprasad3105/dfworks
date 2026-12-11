@@ -1,0 +1,13 @@
+# Netlify settings for this site.
+# There is no build step: Netlify serves the files in the repo root as they are,
+# and redeploys automatically on every push to the main branch.
+
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

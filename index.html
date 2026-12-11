@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fadnavis government projects</title>
+<meta name="claude:search" content="An interactive explorer of 22 projects and schemes from Devendra Fadnavis's terms as Chief Minister of Maharashtra, 2014–2019 and since December 2024. Projects appear as illustrated discs in a 3D stack you scroll; tapping the front disc opens a constellation of connected projects, and a waveform-style timeline marks when each began. Dark, music-app style project browser with sourced facts, milestones and status.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a night-time music app, confident and quiet; facts stay plain
+   IDEA   a record-crate explorer: each project is a pressed disc, the term is the track's waveform
+   PICTURE the 3D disc stack (and its constellation view) fills the centre, drawn live
+   COLOUR near-black ground, white ink, signal pink #ff3b5c for "as Chief Minister"; sector hues only on discs
+   TYPE   Archivo wide 800 italic for names, Archivo 400 for text
+   LAYOUT laptop: index | stage + timeline | facts. 720px: stage | facts. phone: stage, timeline, facts stacked */
+:root{color-scheme:dark;--bg:#0b0b0d;--bg2:#141417;--ink:#f4f2f3;--mute:#a19ca3;--line:#2a282c;--acc:#ff3b5c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.disp{font-family:Archivo,"Arial Black",sans-serif;font-stretch:118%;font-weight:800;font-style:italic;letter-spacing:-.02em;line-height:1.05}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 380px;height:100vh;height:100dvh}
+.side,.detail{overflow:auto;scrollbar-width:thin;scrollbar-color:#333 transparent}
+.side{border-right:1px solid var(--line);padding:22px 20px 28px;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.brand svg{flex:none}
+.side h1{font-size:32px;margin:22px 0 10px;text-wrap:balance}
+.lede{color:var(--mute);font-size:15px;margin:0 0 20px}
+.ten{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:18px}
+.ten b{font-size:40px;display:block}
+.ten .u{color:var(--mute);font-size:14px}
+.terms{list-style:none;padding:0;margin:12px 0 0;font-size:14px;display:grid;gap:6px}
+.terms li{display:grid;grid-template-columns:76px 1fr;gap:8px}
+.terms span:first-child{color:var(--mute)}
+.ix-h{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 8px;font-size:14px;color:var(--mute)}
+.ix{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ix button{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:none;border:0;border-radius:10px;padding:6px 8px;text-align:left;cursor:pointer;min-height:48px}
+.ix button:hover{background:var(--bg2)}
+.ix button[aria-current=true]{background:#1d1b1f}
+.ix img{width:40px;height:40px;border-radius:50%;display:block}
+.ix .nm{font-size:15px;line-height:1.25;font-weight:600}
+.ix .yr{font-size:13px;color:var(--mute);white-space:nowrap}
+.fine{font-size:13px;color:var(--mute);margin-top:22px;line-height:1.5}
+.x{display:none}
+</style>
+<div class="app">
+<aside class="side" id="side" aria-label="Project index">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="9" rx="12" ry="4" fill="#3a373c"/><ellipse cx="17" cy="13" rx="12" ry="4.4" fill="#59545b"/><circle cx="17" cy="21" r="10" fill="#f4f2f3"/><circle cx="17" cy="21" r="5.5" fill="#ff3b5c"/><circle cx="17" cy="21" r="1.6" fill="#0b0b0d"/></svg>
+    <span>The Fadnavis years</span>
+    <button class="x" id="closeSide" aria-label="Close index" style="margin-left:auto;background:none;border:0;font-size:26px;cursor:pointer;width:44px;height:44px">×</button>
+  </div>
+  <h1 class="disp">Projects of the Fadnavis government</h1>
+  <p class="lede">Twenty-two projects and schemes from Devendra Fadnavis's terms as Chief Minister of Maharashtra, including work begun in one term and opened in another.</p>
+  <div class="ten">
+    <b class="disp" id="days">≈2,580</b>
+    <span class="u">days as Chief Minister across three terms</span>
+    <ul class="terms">
+      <li><span>Term I</span><span>31 Oct 2014 – 12 Nov 2019</span></li>
+      <li><span>Term II</span><span>23 – 26 Nov 2019</span></li>
+      <li><span>Term III</span><span>5 Dec 2024 – today</span></li>
+    </ul>
+  </div>
+  <div class="ix-h"><span>All projects</span><span id="ixCount"></span></div>
+  <ul class="ix" id="ix"></ul>
+  <p class="fine">Independent, unofficial compilation from news reports and government releases. Not affiliated with the Government of Maharashtra or any party. Money figures are as reported at the time; MoU values are pledges, not money invested.</p>
+</aside>
+
+<style>
+.center{display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+.top .brand{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:6px 18px 10px;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:none;border-radius:999px;padding:0 14px;height:38px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbtn{border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-size:14px;cursor:pointer;white-space:nowrap}
+.tbtn:hover,.chip:hover{border-color:#57525a}
+.grow{flex:1}
+#ixBtn{display:none}
+</style>
+<main class="center">
+  <div class="top">
+    <div class="brand"><svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="9" rx="12" ry="4" fill="#3a373c"/><ellipse cx="17" cy="13" rx="12" ry="4.4" fill="#59545b"/><circle cx="17" cy="21" r="10" fill="#f4f2f3"/><circle cx="17" cy="21" r="5.5" fill="#ff3b5c"/><circle cx="17" cy="21" r="1.6" fill="#0b0b0d"/></svg><span>The Fadnavis years</span></div>
+    <span class="grow"></span>
+    <button class="tbtn" id="ixBtn">Index</button>
+    <button class="tbtn" id="srcBtn">Sources</button>
+  </div>
+  <div class="chips" id="chips" role="toolbar" aria-label="Filter projects"></div>
+
+<style>
+.stage{position:relative;flex:1;min-height:380px;overflow:hidden;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.glow{position:absolute;inset:0;pointer-events:none;transition:background .6s}
+.stack{position:absolute;inset:0;perspective:900px;transition:opacity .45s,transform .45s}
+.disc{position:absolute;left:50%;top:0;transform-style:preserve-3d;will-change:transform}
+.disc .pl{position:absolute;inset:0;border-radius:50%;background:color-mix(in srgb,#d6d2d8,#000 calc(var(--sh,0)*100%))}
+.disc .pl.b{background:color-mix(in srgb,#8f8a92,#000 calc(var(--sh,0)*100%))}
+.disc .f{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#222}
+.disc img,.node img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.disc .f::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--sh,0)}
+.graph{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s}
+.on-graph .graph{pointer-events:auto;opacity:1}
+.on-graph .stack{opacity:0;transform:scale(.92);pointer-events:none}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;left:0;top:0;border-radius:50%;cursor:pointer;will-change:transform,opacity}
+.node .im{position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(255,255,255,.0)}
+.node.c .im{box-shadow:0 0 0 3px rgba(255,255,255,.85),0 18px 60px rgba(0,0,0,.6)}
+.node .lab{position:absolute;left:50%;top:100%;transform:translateX(-50%);transform-origin:50% 0;margin-top:6px;width:116px;text-align:center;font-size:13px;line-height:1.25;color:#d8d4da;transition:opacity .3s;pointer-events:none}
+.node .lab.up{top:auto;bottom:100%;margin:0 0 6px;transform-origin:50% 100%}
+.node .exp{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(11,11,13,.72);display:none;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.7)}
+.node.c .exp{display:flex}
+.hrow{display:flex;align-items:center;gap:12px;padding:0 18px;min-height:40px}
+.hint{margin:0;font-size:13px;color:var(--mute);flex:1}
+.back{flex:none}
+</style>
+  <div class="hrow"><p class="hint" id="hint">Drag or scroll the stack. Tap the front disc to see what it connects to.</p><button class="tbtn back" id="backBtn" hidden>Back to stack</button></div>
+  <div class="stage" id="stage" tabindex="0" aria-label="Project stack. Use arrow keys to move through projects, Enter to see connections, Escape to go back.">
+    <div class="glow" id="glow"></div>
+    <div class="stack" id="stack"></div>
+    <div class="graph" id="graph"><svg id="lines" aria-hidden="true"></svg></div>
+  </div>
+
+<style>
+.bar{padding:6px 18px 16px;flex:none}
+.bt{display:flex;align-items:flex-end;gap:12px;margin-bottom:8px}
+.bt h2{margin:0;font-size:clamp(20px,2.4vw,26px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt .w{margin-left:auto;white-space:nowrap;color:#d8d4da;font-size:15px;padding-bottom:2px;display:flex;align-items:center;gap:8px}
+.inf{width:22px;height:22px;border-radius:6px;border:1.5px solid #8f8a92;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;background:none;cursor:pointer;padding:0;margin-bottom:4px}
+.wv{display:flex;align-items:center;gap:10px;background:#18171a;border-radius:16px;padding:10px 10px 8px 14px}
+.wbox{position:relative;flex:1;height:64px}
+.wbox canvas{position:absolute;left:0;top:0;width:100%;height:44px;cursor:pointer;touch-action:none}
+.seg{position:absolute;top:48px;height:16px;overflow:hidden;font-size:13px;line-height:16px;color:var(--mute);white-space:nowrap;border-top:2px solid #444;padding-top:1px}
+.seg.cm{border-color:var(--acc);color:#e9e5ea}
+.seg.dy{border-top-style:dashed}
+.play{width:44px;height:44px;border-radius:50%;border:0;background:#2a282c;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+.play:hover{background:#38353a}
+</style>
+  <div class="bar">
+    <div class="bt">
+      <h2 class="disp" id="bTitle">&nbsp;</h2>
+      <button class="inf" id="infBtn" aria-label="Show details">i</button>
+      <span class="w" id="bWhen"></span>
+    </div>
+    <div class="wv">
+      <div class="wbox" id="wbox">
+        <canvas id="wave" aria-label="Timeline from 2014 to today. Bright bars are months as Chief Minister. Click to jump to the project nearest that date."></canvas>
+      </div>
+      <button class="play" id="play" aria-label="Play through projects"><svg id="playIco" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3.5v11l9-5.5z" fill="#fff"/></svg></button>
+    </div>
+  </div>
+</main>
+
+<style>
+.detail{border-left:1px solid var(--line);padding:22px 22px 30px;background:var(--bg)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:13px;border-radius:999px;padding:3px 10px;background:#1d1b1f;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tag i{width:8px;height:8px;border-radius:50%}
+.tag.st{background:none;border:1px solid #3a373c}
+.detail h3{font-size:30px;margin:0 0 6px;text-wrap:balance}
+.detail .sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:16px}
+.stats b{display:block;font-size:clamp(19px,2vw,23px);line-height:1.1}
+.stats span{font-size:13px;color:var(--mute);line-height:1.3;display:block;margin-top:4px}
+.detail p{margin:0 0 14px}
+.detail h4{font-size:13px;color:var(--mute);font-weight:500;margin:20px 0 8px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:86px 14px minmax(0,1fr);gap:10px;padding:5px 0;font-size:15px;line-height:1.4}
+.tl time{color:var(--mute);font-size:14px;white-space:nowrap}
+.tl .d{width:12px;height:12px;border-radius:50%;margin-top:4px;border:2px solid #6a656d}
+.tl .d.cm{background:var(--acc);border-color:var(--acc)}
+.tl .d.dy{border-color:var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:8px}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg .d{width:10px;height:10px;border-radius:50%;border:2px solid #6a656d;display:inline-block}
+.lg .d.cm{background:var(--acc);border-color:var(--acc)}
+.lg .d.dy{border-color:var(--acc);background:linear-gradient(90deg,var(--acc) 50%,transparent 50%)}
+.note{border-left:2px solid #57525a;padding-left:12px;color:#d8d4da;font-size:15px}
+.cx{display:flex;flex-wrap:wrap;gap:8px}
+.cx button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;border-radius:999px;padding:4px 12px 4px 4px;cursor:pointer;font-size:14px;min-height:40px}
+.cx button:hover{border-color:#57525a}
+.cx img{width:30px;height:30px;border-radius:50%}
+.srcs{margin:0;padding-left:18px;font-size:14px;color:#d8d4da}
+.srcs a{text-underline-offset:3px;overflow-wrap:anywhere}
+</style>
+<section class="detail" id="detail" tabindex="-1" aria-label="Project details"></section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(5,5,6,.82);display:none;z-index:50;padding:max(4vh,16px) 16px}
+.ov.open{display:block}
+.ovp{max-width:720px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:18px;max-height:100%;overflow:auto;padding:22px 24px}
+.ovp h2{font-size:28px;margin:0 0 6px}
+.ovp h3{font-size:16px;margin:18px 0 4px}
+.ovh{display:flex;align-items:flex-start;gap:12px}
+.ovh button{margin-left:auto;background:none;border:1px solid var(--line);border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none}
+
+@media (max-width:1179px){
+  .app{grid-template-columns:minmax(0,1fr) 360px}
+  .side{position:fixed;left:0;top:0;bottom:0;width:min(340px,88vw);z-index:40;transform:translateX(-102%);transition:transform .3s;box-shadow:20px 0 60px rgba(0,0,0,.5)}
+  .side.open{transform:none}
+  .side .x{display:inline-block}
+  .top .brand{display:flex}
+  #ixBtn{display:inline-block}
+}
+@media (max-width:759px){
+  .app{display:block;height:auto}
+  .center{overflow:visible}
+  .stage{height:clamp(420px,60svh,600px);flex:none}
+  .detail{border-left:0;border-top:1px solid var(--line);padding:22px 16px 40px}
+  .top{padding:12px 16px 4px}
+  .chips{padding:6px 16px 8px}
+  .bar{padding:6px 16px 14px}
+  .hrow{padding:0 16px}
+}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT">
+  <div class="ovp">
+    <div class="ovh"><div><h2 class="disp" id="ovT">Sources</h2><p style="margin:0;color:var(--mute);font-size:15px">Every figure on this page comes from these reports. Dates are when events were reported to happen.</p></div><button id="ovX" aria-label="Close sources">×</button></div>
+    <div id="ovList"></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- data ---------- */
+const SEC={road:["Roads & bridges","#ffb020"],metro:["Metro & transit","#3ad1e0"],water:["Water & farms","#5b9bff"],gov:["Governance","#c9b6ff"],ind:["Industry & investment","#ff7a45"],gate:["Ports & airports","#f4e04d"]};
+const P=[
+{id:"samruddhi",n:"Samruddhi Mahamarg",o:"Hindu Hrudaysamrat Balasaheb Thackeray Maharashtra Samruddhi Mahamarg (Nagpur–Mumbai expressway)",s:"road",t:[1,3],st:"Open",k:"2017-07",w:"2017 → 2025",m:"road",
+ band:"#141416",txt:"#ffd166",a:["#ffb36b","#ff5470"],g:"#3a1f3d",tag:"SAMRUDDHI · NAGPUR–MUMBAI · 701 KM",
+ x:[["701 km","six-lane expressway"],["16 → 8 hrs","Nagpur–Mumbai travel time"],["8,861 ha","land bought in 18 months"]],
+ d:"A greenfield, access-controlled expressway across ten districts linking Nagpur with the Mumbai region. Conceived in Fadnavis's first term, its land was assembled mostly by direct purchase; it opened in four phases and was completed in his third term.",
+ by:"Maharashtra State Road Development Corporation (MSRDC)",
+ ms:[["2017-07","Land acquisition begins"],["2018-12","Foundation stone laid"],["2019-01","Construction starts"],["2022-12-11","Nagpur–Shirdi, 520 km, opens"],["2025-06-05","Final Igatpuri–Amane stretch opens; full 701 km in use"]],
+ src:[["Nagpur Today","https://www.nagpurtoday.in/samruddhi-mahamarg-fully-operational-as-cm-fadnavis-inaugurates-final-stretch/"],["PIB fact sheet","https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jan/doc2023112151601.pdf"],["The Metro Rail Guy","https://themetrorailguy.com/?p=38951"]]},
+{id:"atalsetu",n:"Atal Setu",o:"Mumbai Trans Harbour Link, Sewri to Nhava Sheva",s:"road",t:[1],st:"Open",k:"2016-12",w:"2016 → 2024",m:"bridge",
+ band:"#ffffff",txt:"#0b2545",a:["#ff8fa3","#ffd6a5"],g:"#13315c",tag:"ATAL SETU · SEWRI–NHAVA SHEVA · 21.8 KM",
+ x:[["21.8 km","six-lane bridge"],["16.5 km","of it over the sea"],["₹17,840 cr","construction cost"]],
+ d:"India's longest bridge, carrying traffic across Mumbai harbour to the mainland near Nhava Sheva. It shortens trips to Navi Mumbai, Pune and Goa and links Mumbai Port with JNPT. Foundation laid in Term I; opened while Fadnavis was Deputy Chief Minister.",
+ by:"MMRDA, with a JICA loan",
+ ms:[["2016-12-24","Foundation stone laid"],["2024-01-12","Opened to traffic"]],
+ src:[["PIB","https://pib.gov.in/PressReleasePage.aspx?PRID=1995650"],["PMO India","https://www.pmindia.gov.in/?p=16358103"]]},
+{id:"metro3",n:"Metro Line 3 (Aqua)",o:"Colaba–Bandra–SEEPZ, Mumbai's first fully underground metro",s:"metro",t:[1,3],st:"Open",k:"2017-01",w:"2017 → 2025",m:"metro",
+ band:"#00a7b5",txt:"#ffffff",bg:"#f2f6f5",lines:[["#00b8c9",[[40,70],[80,70],[120,110],[160,110]]],["#c9d4d3",[[70,150],[100,120],[100,40]]]],tag:"AQUA LINE · CUFFE PARADE–AAREY · 33.5 KM",
+ x:[["33.5 km","fully underground"],["27","stations"],["₹37,270 cr","total cost"]],
+ d:"A north–south underground line from Cuffe Parade to Aarey via BKC and Mumbai airport. Civil work and tunnelling began in Term I with 17 tunnel boring machines; the full line opened in Term III.",
+ by:"Mumbai Metro Rail Corporation, with JICA funding",
+ ms:[["2017-01","Construction begins"],["2017-11","First tunnel boring machine starts"],["2024-10","Aarey–BKC section opens"],["2025-10-09","Full line to Cuffe Parade opens"]],
+ src:[["ThePrint","https://theprint.in/india/mumbai-metro-line-3-becomes-completely-operational/2760243"],["Business Standard","https://www.business-standard.com/india-news/pm-modi-mumbai-metro-line-3-aqua-phase-route-stations-fare-details-125100800963_1.html"],["The Metro Rail Guy","https://themetrorailguy.com/?p=27114"]]},
+{id:"metro2a7",n:"Metro Lines 2A & 7",o:"Yellow and Red lines, Dahisar–Andheri",s:"metro",t:[1],st:"Open",k:"2016-11",w:"2015 → 2023",m:"metro",
+ band:"#141416",txt:"#ffd23f",bg:"#fff8e1",lines:[["#f7c600",[[50,40],[50,110],[90,150],[160,150]]],["#e8312f",[[150,40],[150,110],[110,150],[40,150]]]],tag:"LINES 2A + 7 · DAHISAR–ANDHERI · 35 KM",
+ x:[["35 km","two elevated lines"],["₹12,600 cr","combined cost"],["2023","fully open"]],
+ d:"Twin elevated corridors along Mumbai's western suburbs, the first new metro lines in the city since Line 1. Foundation laid and construction started in Term I; both lines were fully opened in January 2023.",
+ by:"MMRDA",
+ ms:[["2015-10","Foundation stone laid"],["2016-11","Construction begins"],["2022-04","First sections open"],["2023-01-19","Both lines fully open"]],
+ src:[["Railway Gazette","https://www.railwaygazette.com/metro/mumbai-metro-lines-extended-south/63432.article"],["Swarajya","https://swarajyamag.com/amp/story/infrastructure/the-grand-vision-of-mumbai-metro-what-the-advanced-transit-system-will-bring-to-the-city"]]},
+{id:"nagpurmetro",n:"Nagpur Metro",o:"Orange and Aqua lines, Phase 1",s:"metro",t:[1],st:"Open",k:"2015-05",w:"2015 → 2019",m:"metro",
+ band:"#ff7a00",txt:"#141416",bg:"#fff3e6",lines:[["#ff7a00",[[100,32],[100,168]]],["#14b8c4",[[32,100],[168,100]]]],tag:"NAGPUR METRO · ORANGE + AQUA · 38 KM",
+ x:[["38.2 km","Phase 1 network"],["13.5 km","opened March 2019"],["₹8,650 cr","Phase 1 cost"]],
+ d:"Nagpur's metro, with a north–south and an east–west line crossing at Sitabuldi. Construction began early in Term I and the first 13.5 km opened before the term ended.",
+ by:"Maha Metro (Centre–State joint venture)",
+ ms:[["2014-08","Union Cabinet approval; foundation stone"],["2015-05","Construction begins"],["2019-03","Khapri–Sitabuldi opens"],["2022-12-11","Phase 1 complete; Phase 2 foundation"]],
+ src:[["PMO India, 2019","https://www.pmindia.gov.in/?p=5667921"],["PMO India, 2022","https://www.pmindia.gov.in/?p=13854841"]]},
+{id:"punemetro",n:"Pune Metro",o:"Purple and Aqua lines, Phase 1",s:"metro",t:[1],st:"Open",k:"2016-12",w:"2016 → 2024",m:"metro",
+ band:"#5b2a86",txt:"#ffffff",bg:"#efe9f7",lines:[["#7b3fb0",[[60,32],[60,90],[110,140],[110,168]]],["#14b8c4",[[32,120],[90,120],[140,70],[168,70]]]],tag:"PUNE METRO · PURPLE + AQUA · 33 KM",
+ x:[["33.2 km","Phase 1"],["30","stations"],["₹11,400 cr","project cost"]],
+ d:"Pune's first metro. The project, stuck since 2012, received final central approval in December 2016 and work began in 2017; the first 12 km opened in 2022 and the last Phase 1 section in 2024.",
+ by:"Maha Metro (Centre–State joint venture)",
+ ms:[["2016-12-24","Sanctioned; foundation stone laid"],["2017-05","Work begins"],["2022-03-06","First 12 km opens"],["2024-09","District Court–Swargate opens"]],
+ src:[["PIB","https://pib.gov.in/PressReleasePage.aspx?PRID=1803341"],["The Metro Rail Guy","https://themetrorailguy.com/pune-metro-information-map-updates"]]},
+{id:"nmia",n:"Navi Mumbai Airport",o:"Navi Mumbai International Airport, Ulwe",s:"gate",t:[1,3],st:"Open",k:"2018-02",w:"2018 → 2025",m:"plane",
+ band:"#ffffff",txt:"#c2185b",a:["#7ec8f2","#e6f6ff"],tag:"NAVI MUMBAI INTERNATIONAL AIRPORT · NMI",
+ x:[["90 mn","passengers a year at full build-out"],["2025","first flights"],["₹16,700 cr","2018 estimate"]],
+ d:"Mumbai's second airport, pending for years before ground was broken in February 2018. It was inaugurated in October 2025 and began commercial flights on 25 December 2025.",
+ by:"Adani-led concessionaire with CIDCO",
+ ms:[["2018-02-18","Ground-breaking ceremony"],["2025-10-08","Airport inaugurated"],["2025-12-25","Commercial flights begin"]],
+ src:[["Business Standard","https://www.business-standard.com/industry/aviation/navi-mumbai-airport-adani-flight-operations-indigo-aviation-125122500119_1.html"],["Scroll","https://scroll.in/latest/869139/scroll_in"],["Business Today","https://www.businesstoday.in/india/story/navi-mumbai-international-airport-starts-operations-with-15-domestic-flights-indigo-flies-first-arrival-508118-2025-12-25"]]},
+{id:"jalyukt",n:"Jalyukt Shivar Abhiyan",o:"Water conservation drive for drought-prone villages",s:"water",t:[1],st:"Scheme",k:"2014-12",w:"2014 → 2019",m:"water",
+ band:"#e6f4ff",txt:"#0d3b66",a:["#0d3b66","#1b998b"],tag:"JALYUKT SHIVAR · WATER FOR EVERY VILLAGE",
+ x:[["16,522","villages covered"],["2.54 lakh","structures built"],["₹7,692 cr","spent, per state, Jan 2019"]],
+ d:"Term I's flagship water scheme: deepening streams, building check dams and farm ponds so rain stays in each village. It drew in villagers, NGOs and private donors, and was revived as Jalyukt Shivar 2.0 in 2022–23.",
+ by:"Soil and Water Conservation Department, with district collectors",
+ note:"A CAG audit later said the ₹9,633.75-crore scheme fell short of its intended impact on groundwater.",
+ ms:[["2014-12","Scheme launched"],["2019-01","State reports 2.54 lakh structures in 16,522 villages"],["2022","Shinde–Fadnavis government announces version 2.0"]],
+ src:[["Down To Earth","https://www.downtoearth.org.in/news/agriculture/drought-but-why-what-happened-to-the-promise-of-a-drought-free-maharashtra--63417"],["The Wire (CAG report)","https://thewire.in/government/cag-devendra-fadnavis-drought-jalyukt-shivar-abhiyan"]]},
+{id:"loanwaiver",n:"Farm loan waiver, 2017",o:"Chhatrapati Shivaji Maharaj Shetkari Sanman Yojana",s:"water",t:[1],st:"Scheme",k:"2017-06",w:"2017 → 2019",m:"farm",
+ band:"#ffd166",txt:"#3d2c00",a:["#fff1c1","#ffe08a"],tag:"SHETKARI SANMAN YOJANA · 2017",
+ x:[["₹34,022 cr","announced"],["₹1.5 lakh","cap per farmer"],["89 lakh","farmers targeted"]],
+ d:"Announced after a statewide farmers' strike, the waiver wrote off overdue crop loans up to ₹1.5 lakh and offered incentives to farmers who had repaid on time. Money began reaching accounts in October 2017.",
+ by:"Co-operation Department, through banks",
+ note:"Farmer groups criticised the cap and eligibility conditions; by January 2019 the state said ₹24,000 crore had been allocated for 51 lakh farmers.",
+ ms:[["2017-06-24","₹34,022-crore waiver announced"],["2017-10-18","Disbursal begins"],["2019-01","₹24,000 cr allocated for 51 lakh farmers"]],
+ src:[["Business Standard","https://business-standard.com/article/pti-stories/maha-unveils-rs-34k-cr-loan-waiver-89-lakh-farmers-to-benefit-117062400849_1.html"],["Hindustan Times, Jan 2019","https://www.pressreader.com/india/hindustan-times-st-mumbai/20190115/281715500782499"],["Scroll","https://scroll.in/latest/854347/scroll_in"]]},
+{id:"wainganga",n:"Wainganga–Nalganga link",o:"River link to irrigate western Vidarbha",s:"water",t:[1,3],st:"Approved",k:"2018",w:"2018 → now",m:"river",
+ band:"#1d3557",txt:"#a8dadc",tag:"WAINGANGA → NALGANGA · VIDARBHA",
+ x:[["3.71 lakh ha","to be irrigated"],["6","Vidarbha districts"],["₹94,968 cr","approved cost, 2026"]],
+ d:"A canal of about 388 km to carry surplus water from the Gosikhurd dam on the Wainganga west to the Nalganga dam in Buldhana, through talukas hit by farmer suicides. Proposed in Term I, shelved after 2019, approved again in 2024 and 2026.",
+ by:"Water Resources Department",
+ note:"Construction had not begun as of 2026, and the estimated cost has risen from about ₹87,000 crore in 2024.",
+ ms:[["2018","Project proposed; NWDA project report"],["2024-08","State cabinet approval"],["2026-03","Administrative approval at ₹94,968 cr"]],
+ src:[["The Hitavada","https://www.thehitavada.com/Encyc/2026/3/28/wainganganalganga-river-linking-administrative-approval-granted-for-rs-94967-crore-project.html"],["ThePrint","https://theprint.in/india/maharashtra-govt-nod-for-wainganga-nalganga-river-linking-project/2212898"],["NewsBytes","https://www.newsbytesapp.com/news/india/maharashtras-rs95000cr-river-linking-project-gets-going/tldr"]]},
+{id:"gramsadak",n:"Mukhyamantri Gram Sadak Yojana",o:"State rural roads scheme modelled on PMGSY",s:"road",t:[1,3],st:"Scheme",k:"2015-02",w:"2015 → now",m:"village",
+ band:"#2d6a4f",txt:"#f1faee",tag:"MUKHYAMANTRI GRAM SADAK YOJANA",
+ x:[["11,697","road works approved"],["46,106 km","of rural roads"],["2025","concrete roads made the norm"]],
+ d:"A state scheme, launched in Term I, to build and upgrade village roads the central PMGSY did not reach. In 2025 the government said new roads under it would be built in cement concrete to last longer.",
+ by:"Rural Development Department",
+ ms:[["2015-02","State announces its own rural roads scheme"],["2025-07","Cement-concrete roads made the norm"]],
+ src:[["DNA","https://www.dnaindia.com/india/report-maharashtra-to-have-its-own-sadak-yojana-2057354"],["Lokmat Times","https://www.lokmattimes.com/national/roads-under-mukhyamantri-gram-sadak-yojana-to-be-made-of-cement-concrete-in-maharashtra-minister/amp"]]},
+{id:"rts",n:"Right to Services & Aaple Sarkar",o:"Maharashtra Right to Public Services Act, 2015",s:"gov",t:[1],st:"Law",k:"2015-04",w:"2015",m:"gov",
+ band:"#f1f1f1",txt:"#1b1f6b",a:["#1b1f6b","#3a2ec4"],tag:"RIGHT TO SERVICE · AAPLE SARKAR",
+ x:[["33,359","Aaple Sarkar service centres"],["2015","Act in force"],["3","levels of appeal"]],
+ d:"A law that gives citizens a right to notified government services within fixed deadlines, with appeals and a state commission to enforce it. The Aaple Sarkar portal and service centres let people apply online or near home.",
+ by:"Maharashtra State Commission for Right to Service; Directorate of IT",
+ ms:[["2015-04-28","Act comes into force"],["2015-09","Aaple Sarkar portal launched"]],
+ src:[["Konkan Divisional Commissioner","https://divcomkonkan.gov.in/en/rts/"],["CAG audit, 2023","https://cag.gov.in/uploads/download_audit_report/2023/Chapter-1-064215057e21b72.71169656.pdf"]]},
+{id:"maharera",n:"MahaRERA",o:"Maharashtra Real Estate Regulatory Authority",s:"gov",t:[1],st:"Regulator",k:"2017-05",w:"2017",m:"house",
+ band:"#0b0b0d",txt:"#c9b6ff",a:["#c9b6ff","#7f6bd6"],tag:"MAHARERA · HOMEBUYER PROTECTION",
+ x:[["50,162","housing projects registered"],["35%","of India's RERA projects"],["2017","paperless from day one"]],
+ d:"Maharashtra was the first state to set up its real estate regulator under the 2016 central law. No project can be advertised or sold without registration, and the authority ran fully online from its first day.",
+ by:"MahaRERA",
+ ms:[["2017-05-01","MahaRERA begins work"],["2025-05","Passes 50,000 registered projects"]],
+ src:[["Construction World","https://www.constructionworld.in/latest-construction-news/real-estate-news/maharera-crosses-50-000-housing-projects-milestone/73487"],["NCEG case study","https://nceg.gov.in/assets/pdf/MahaRERA.pdf"]]},
+{id:"makein",n:"Magnetic Maharashtra",o:"Make in India Week 2016 and Magnetic Maharashtra 2018 investor summits",s:"ind",t:[1],st:"Pledges",k:"2018-02",w:"2016 · 2018",m:"magnet",
+ band:"#d62828",txt:"#ffffff",a:["#fff4e6","#ffd8b0"],tag:"MAGNETIC MAHARASHTRA · CONVERGENCE 2018",
+ x:[["4,106","MoUs in 2018"],["₹12.1 lakh cr","pledged in 2018"],["36.77 lakh","jobs projected"]],
+ d:"Two investor summits in Mumbai. Make in India Week in 2016 brought 2,984 MoUs worth about ₹8 lakh crore; Magnetic Maharashtra in February 2018 brought 4,106 more across defence, aerospace, textiles and infrastructure.",
+ by:"Industries Department, MIDC",
+ note:"MoUs are pledges. In 2018 the state said about 51% of the value pledged in 2016 had turned into investment.",
+ ms:[["2016-02","Make in India Week: 2,984 MoUs"],["2018-02-18","Magnetic Maharashtra opens"],["2018-02-20","Closes with 4,106 MoUs"]],
+ src:[["Mumbai Live","https://www.mumbailive.com/en/business/maharashtra-signs-4,106-mous-earning-12.10-trillion-in-investment-at-magnetic-maharashtra-conclave-2018-20794"],["DNA","https://www.dnaindia.com/mumbai/report-maharashtra-inked-2984-mous-realised-50-says-cm-devendra-fadnavis-2573473"]]},
+{id:"hundredday",n:"100-day programme",o:"100-day and 150-day governance reform drives",s:"gov",t:[3],st:"Done",k:"2025-01",w:"2025",m:"clock",
+ band:"#ff3b5c",txt:"#ffffff",tag:"100 DAYS · 48 DEPARTMENTS · 150 MORE",
+ x:[["48","departments set targets"],["12,500","offices took part"],["12","departments scored 100%"]],
+ d:"Term III opened with a 100-day drive in which every department set targets for faster services and cleaner offices, followed by a 150-day plan on e-governance and roadmaps to 2029, 2035 and 2047.",
+ by:"Chief Minister's Office, all departments",
+ ms:[["2024-12","Programme announced"],["2025-01-07","100-day drive begins"],["2025-05-01","Results: 12 of 48 departments hit 100%"],["2025-10","150-day programme ends"]],
+ src:[["Free Press Journal","https://www.freepressjournal.in/mumbai/12-of-48-departments-score-100-in-maharashtra-govts-100-day-report-card"],["Governance Now","https://www.governancenow.com/news/regular-story/12-of-48-maharashtra-governments-departments-rated-top-performers"],["NewsDrum (PTI)","https://www.newsdrum.in/national/after-100-day-programme-fadnavis-sets-150-day-target-before-govt-departments-9041989"]]},
+{id:"gadchiroli",n:"Gadchiroli steel hub",o:"Steel and mining cluster in eastern Vidarbha",s:"ind",t:[3],st:"Building",k:"2025-01",w:"2025 → now",m:"steel",
+ band:"#1a1a1a",txt:"#ff8c42",a:["#2b1015","#5c1a1b"],tag:"GADCHIROLI · STEEL CITY · VIDARBHA",
+ x:[["₹1.6 lakh cr","planned investment"],["50,000+","jobs projected"],["25 MTPA","JSW plant planned"]],
+ d:"A push to turn Gadchiroli, long hit by Maoist violence, into a steel centre built on its iron ore. Fadnavis is the district's guardian minister; Lloyds Metals, JSW and Surjagad Ispat have plants planned or under way.",
+ by:"Industries Department with private steelmakers",
+ ms:[["2025-01-01","Lloyds Metals units inaugurated"],["2025-02-07","JSW announces ₹1 lakh cr plant"],["2025-07-22","Pellet plant foundation at Konsari"],["2026-01","₹20,000 cr Surjagad Ispat MoU at Davos"]],
+ src:[["Deccan Herald","https://www.deccanherald.com/india/maharashtra/maharashtra-aims-to-turn-gadchiroli-into-indias-biggest-steel-hub-withrs-160-lakh-crore-investment-3519850"],["Deccan Herald (JSW)","https://www.deccanherald.com/amp/story/business%2Fcompanies%2Fsajjan-jindal-announces-rs-1-lakh-crore-investment-for-mega-steel-plant-in-gadchiroli-3394724"],["Free Press Journal (Davos 2026)","https://www.freepressjournal.in/mumbai/world-economic-forum-2026-davos-maharashtra-emerges-as-gateway-of-india-for-global-investment-145-lakh-crore-deals-signed-on-day-1-video"]]},
+{id:"davos",n:"Davos MoUs",o:"Investment pledges at the World Economic Forum, 2025 and 2026",s:"ind",t:[3],st:"Pledges",k:"2026-01",w:"2025 · 2026",m:"peaks",
+ band:"#ffffff",txt:"#1d4e89",a:["#d8ecff","#9cc7f2"],tag:"WEF DAVOS · 2025 + 2026",
+ x:[["₹15.7 lakh cr","pledged in 2025"],["₹30 lakh cr","pledged in 2026"],["40 lakh","jobs projected, 2026"]],
+ d:"Maharashtra's delegations to the World Economic Forum signed MoUs spanning steel, Mumbai-region infrastructure and other industries, and announced a Raigad–Pen growth centre and an innovation city near Mumbai.",
+ by:"Industries Department, MMRDA",
+ note:"These are pledges, not money invested; the Chief Minister said they would materialise over three to seven years.",
+ ms:[["2025-01","54 MoUs worth ₹15.7 lakh cr"],["2026-01-19","19 MoUs worth ₹14.5 lakh cr on day one"],["2026-01-22","Total of ₹30 lakh cr announced"]],
+ src:[["Free Press Journal (2025)","https://www.freepressjournal.in/amp/mumbai/maharashtra-govt-inks-54-mous-of-over-15-lakh-crore-in-2-days-at-davos"],["Outlook Business (2026)","https://www.outlookbusiness.com/news/mous-of-l0-lakh-crore-signed-in-davos-expected-to-generate-40-lakh-jobs-fadnavis"],["All India Radio","https://www.newsonair.gov.in/maharashtra-signs-19-mous-worth-14-50-lakh-crore-at-world-economic-forum-in-davos"]]},
+{id:"mumbaione",n:"Mumbai One app",o:"One QR ticket for metro, buses, monorail and local trains",s:"metro",t:[3],st:"Live",k:"2025-10",w:"2025",m:"phone",
+ band:"#ff3b5c",txt:"#ffffff",a:["#2a0f3a","#4b1460"],tag:"MUMBAI ONE · 11 OPERATORS · ONE TICKET",
+ x:[["11","transport operators"],["1.04 cr","tickets booked so far (2026)"],["1","QR ticket per trip"]],
+ d:"A single app to plan trips and buy one QR ticket across Mumbai's metro lines, Monorail, suburban trains and city buses in Mumbai, Thane, Navi Mumbai and nearby cities.",
+ by:"MMRDA with transport operators",
+ ms:[["2025-10-08","App launched"],["2025-10-09","Goes live for commuters"]],
+ src:[["ThePrint","https://theprint.in/india/pm-launches-mumbai-one-single-app-for-all-public-transport-tickets/2760053"],["Free Press Journal","https://freepressjournal.in/mumbai/mumbai-over-104-crore-tickets-booked-across-metro-suburban-railway-and-municipal-bus-services-through-single-integrated-app-mumbai-one"]]},
+{id:"metro92b",n:"Metro Lines 9 & 2B",o:"First phases: Dahisar–Kashigaon and Mandale–Chembur",s:"metro",t:[3],st:"Partly open",k:"2026-04",w:"2026",m:"metro",
+ band:"#e8312f",txt:"#ffffff",bg:"#1b1b1f",lines:[["#e8312f",[[40,40],[90,40],[130,80],[130,168]]],["#f7c600",[[32,140],[80,140],[120,100],[168,100]]]],tag:"LINE 9 + LINE 2B · PHASE 1 · 2026",
+ x:[["4.7 km","Line 9, Dahisar–Kashigaon"],["5.53 km","Line 2B, Mandale–Chembur"],["Apr 2026","opened by the CM"]],
+ d:"The opening phases of two new lines. Line 9 is the first metro to run from Mumbai's suburbs into Thane district, reaching Kashigaon in Mira Road; Line 2B brings the metro to Mankhurd and Chembur. Both will be extended in later phases.",
+ by:"MMRDA",
+ ms:[["2026-04-07","Phase 1 of both lines inaugurated"],["2026-04-08","Passenger service begins"]],
+ src:[["Indian Infrastructure","https://indianinfrastructure.com/2026/04/08/partial-stretches-of-mumbai-metro-lines-2b-and-line-9-inaugurated/"],["ThePrint","https://theprint.in/india/thane-gets-first-direct-metro-link-to-mumbai-with-metro-line-9-inauguration/2898730"]]},
+{id:"missinglink",n:"Missing Link",o:"Khopoli–Kusgaon bypass of the Mumbai–Pune Expressway ghat",s:"road",t:[3],st:"Open",k:"2026-05",w:"2026",m:"tunnel",
+ band:"#0f2a3a",txt:"#9fe7ff",a:["#bfe9ff","#6fb7e8"],tag:"MISSING LINK · KHOPOLI–KUSGAON · 13.3 KM",
+ x:[["13.3 km","eight-lane bypass"],["~30 min","saved per trip"],["~6 km","shorter route"]],
+ d:"Tunnels and a tall cable-stayed viaduct that bypass the steep, accident-prone Lonavala–Khandala ghat on the Mumbai–Pune Expressway, opened on Maharashtra Day 2026.",
+ by:"MSRDC",
+ ms:[["2026-05-01","Opened to traffic"]],
+ src:[["ThePrint","https://theprint.in/india/mumbai-pune-expressway-missing-link-project-inaugurated-to-bypass-ghat-section-cut-travel-time/2919328/"],["Free Press Journal","https://www.freepressjournal.in/pune/mumbai-pune-expressway-missing-link-nearing-completion-likely-to-open-in-may-2026"]]},
+{id:"shaktipeeth",n:"Shaktipeeth Expressway",o:"Nagpur–Goa expressway",s:"road",t:[3],st:"Land stage",k:"2025-06",w:"2025 → now",m:"hills",
+ band:"#f2efe6",txt:"#2b2b2b",a:["#ffe0b8","#ffb38a"],tag:"SHAKTIPEETH · NAGPUR–GOA EXPRESSWAY",
+ x:[["~856 km","revised 2026 route"],["18 → 8 hrs","Nagpur–Goa travel time"],["~₹1 lakh cr","revised cost"]],
+ d:"A planned six-lane expressway from Samruddhi Mahamarg near Wardha to the Goa border, linking pilgrimage towns and the Marathwada and Kolhapur regions.",
+ by:"MSRDC",
+ note:"Farmers in Kolhapur and other districts opposed land acquisition, and the route was redrawn in 2026.",
+ ms:[["2025-06","Cabinet provides ₹20,787 cr"],["2026-04","Revised route approved"],["2026-06","Final notification; surveys across 298 villages"]],
+ src:[["Free Press Journal","https://www.freepressjournal.in/mumbai/shaktipeeth-expressway-maharashtra-approves-revised-nagpur-goa-mega-highway-plan-after-farmers-stir-cost-rises-to-1-lakh-crore-check-new-route"],["Swarajya","https://swarajyamag.com/amp/story/news-brief/maharashtra-government-issues-final-notification-for-nagpurgoa-shaktipeeth-expressway-land-surveys-to-begin-across-298-villages"],["Navbharat Live","https://navbharatlive.com/maharashtra/nagpur/maharashtra-issues-final-notification-for-856-km-nagpur-goa-shaktipeeth-expressway-1800592.html"],["Drishti IAS","https://www.drishtiias.com/state-pcs-current-affairs/nagpur-goa-shaktipeeth-expressway-project/print_manually"]]},
+{id:"vadhavan",n:"Vadhavan Port",o:"Deep-water port at Dahanu, Palghar",s:"gate",t:[3],st:"Building",k:"2024-08",w:"2024 → 2029",m:"port",
+ band:"#003049",txt:"#fcbf49",a:["#8ecae6","#219ebc"],tag:"VADHAVAN · INDIA'S 13TH MAJOR PORT",
+ x:[["20 m","natural depth"],["₹76,220 cr","project cost"],["2029","first phase target"]],
+ d:"A greenfield deep-water container port on the Palghar coast, built mainly by the Centre's JNPA with the state's Maritime Board as partner. Fadnavis has inspected the site as Chief Minister.",
+ by:"Vadhvan Port Project Ltd: JNPA 74%, Maharashtra Maritime Board 26%",
+ ms:[["2024-08-30","Construction launched"],["2026","Reclamation and breakwater work under way"]],
+ src:[["The Metro Rail Guy","https://themetrorailguy.com/vadhavan-port-status-update-news-plan-design/"],["India Seatrade News","https://indiaseatradenews.com/?p=130309"],["Global Energy Monitor","https://www.gem.wiki/Vadhvan_Port"]]}
+];
+const E=[["samruddhi","shaktipeeth"],["samruddhi","gadchiroli"],["samruddhi","wainganga"],["samruddhi","nagpurmetro"],["samruddhi","missinglink"],["samruddhi","gramsadak"],
+["atalsetu","nmia"],["atalsetu","missinglink"],["atalsetu","vadhavan"],["atalsetu","metro3"],["nmia","makein"],["nmia","vadhavan"],
+["metro3","metro2a7"],["metro3","mumbaione"],["metro3","punemetro"],["nagpurmetro","punemetro"],["metro2a7","metro92b"],["metro2a7","mumbaione"],["metro92b","mumbaione"],
+["jalyukt","loanwaiver"],["jalyukt","wainganga"],["jalyukt","gramsadak"],["loanwaiver","wainganga"],["loanwaiver","gramsadak"],
+["rts","hundredday"],["rts","maharera"],["rts","mumbaione"],["hundredday","davos"],["makein","davos"],["davos","gadchiroli"],["gadchiroli","wainganga"],["shaktipeeth","missinglink"],["nagpurmetro","gadchiroli"]];
+const BY={};P.forEach(p=>{BY[p.id]=p;p.nb=[]});
+E.forEach(([a,b])=>{BY[a].nb.push(b);BY[b].nb.push(a)});
+
+/* ---------- dates & roles ---------- */
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const pd=s=>{const q=s.split("-").map(Number);return new Date(q[0],(q[1]||7)-1,q[2]||15)};
+const fmt=s=>{const q=s.split("-").map(Number);return q.length===1?String(q[0]):(q[2]?q[2]+" ":"")+MON[q[1]-1]+" "+q[0]};
+const now=new Date();
+const CM=[[new Date(2014,9,31),new Date(2019,10,12)],[new Date(2019,10,23),new Date(2019,10,26)],[new Date(2024,11,5),new Date(2100,0,1)]];
+const DY=[[new Date(2022,5,30),new Date(2024,11,5)]];
+const role=dt=>CM.some(([a,b])=>dt>=a&&dt<=b)?"cm":DY.some(([a,b])=>dt>=a&&dt<b)?"dy":"";
+P.sort((a,b)=>pd(a.k)-pd(b.k));
+{let n=0;CM.forEach(([a,b])=>{const e=b>now?now:b;n+=Math.round((e-a)/864e5)+1});document.getElementById("days").textContent="≈"+n.toLocaleString("en-IN")}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- disc art ---------- */
+const rnd=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const hash=str=>{let h=7;for(const c of str)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const M={
+road:p=>{let s=`<circle cx="100" cy="98" r="26" fill="#ffe9a8"/><rect y="100" width="200" height="100" fill="${p.g}"/><polygon points="40,200 160,200 104,100 96,100" fill="#26232b"/><line x1="44" y1="200" x2="97" y2="100" stroke="#fff" stroke-width="2"/><line x1="156" y1="200" x2="103" y2="100" stroke="#fff" stroke-width="2"/>`;for(let i=0;i<7;i++){const t=i/7,y=102+t*t*98,h=2+t*t*14,w=.8+t*3;s+=`<rect x="${100-w/2}" y="${y}" width="${w}" height="${h}" fill="#ffd166"/>`}for(let i=0;i<6;i++){s+=`<rect x="${30+i*26}" y="${86-(i%3)*6}" width="10" height="${14+(i%3)*6}" fill="${p.g}" opacity=".55"/>`}return s},
+bridge:p=>{let s=`<circle cx="138" cy="86" r="16" fill="#fff4d6"/><rect y="118" width="200" height="82" fill="${p.g}"/>`;for(let i=0;i<9;i++)s+=`<rect x="${20+i*7}" y="${126+i*8}" width="${150-i*6}" height="1.6" fill="#fff" opacity="${.35-i*.03}"/>`;s+=`<path d="M10 150 Q 90 116 190 108" stroke="#f8f8f8" stroke-width="5" fill="none"/>`;for(let i=0;i<14;i++){const t=i/13,x=10+t*180,y=150-(t*(2-t))*34-t*8+6;s+=`<rect x="${x-1.2+0}" y="${y-2}" width="${2.4-t}" height="${10-t*6}" fill="#f8f8f8"/>`}for(let i=0;i<7;i++)s+=`<rect x="${150+i*5}" y="${96-(i%3)*5}" width="4" height="${12+(i%3)*5}" fill="#13315c" opacity=".7"/>`;return s},
+metro:p=>{let s=`<rect width="200" height="200" fill="${p.bg}"/>`;const dark=p.bg<"#5";for(let i=20;i<200;i+=20)s+=`<line x1="${i}" y1="0" x2="${i}" y2="200" stroke="${dark?"#fff":"#000"}" stroke-opacity=".05"/><line y1="${i}" x1="0" y2="${i}" x2="200" stroke="${dark?"#fff":"#000"}" stroke-opacity=".05"/>`;p.lines.forEach(([c,pts])=>{s+=`<polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>`});p.lines.forEach(([c,pts])=>{pts.forEach((q,i)=>{if(i===0||i===pts.length-1||i%2===1)s+=`<circle cx="${q[0]}" cy="${q[1]}" r="6.5" fill="#fff" stroke="#16161a" stroke-width="3"/>`})});return s},
+water:p=>{let s="";for(let i=0;i<7;i++)s+=`<ellipse cx="100" cy="150" rx="${18+i*13}" ry="${6+i*4.5}" fill="none" stroke="#bfefff" stroke-opacity="${.55-i*.06}" stroke-width="2"/>`;s+=`<path d="M100 40 C 100 40 66 86 66 108 a34 34 0 0 0 68 0 C134 86 100 40 100 40Z" fill="#e6f4ff"/><path d="M84 108 a17 17 0 0 0 12 18" stroke="#1b998b" stroke-width="5" fill="none" stroke-linecap="round"/>`;return s},
+river:p=>{const r=rnd(hash(p.id));let s=`<rect width="200" height="200" fill="#9cbf6a"/>`;for(let i=0;i<5;i++)for(let j=0;j<5;j++){const c=["#8fb35e","#b7cf7a","#7aa451","#c9d98d","#a6c46d"][Math.floor(r()*5)];s+=`<rect x="${i*40}" y="${j*40}" width="40" height="40" fill="${c}"/>`}s+=`<path d="M150 0 C 130 40 175 70 150 110 S 140 170 160 200" stroke="#2f6db3" stroke-width="12" fill="none"/><path d="M45 0 C 60 40 30 80 50 120 S 60 170 40 200" stroke="#2f6db3" stroke-width="8" fill="none"/><path d="M148 96 L 52 112" stroke="#fff" stroke-width="5" stroke-dasharray="9 6" fill="none"/><circle cx="148" cy="96" r="8" fill="#1d3557"/><circle cx="52" cy="112" r="8" fill="#1d3557"/>`;return s},
+farm:p=>{let s=`<circle cx="140" cy="60" r="18" fill="#ffb703"/>`;const c=["#6a994e","#a7c957","#f2c14e","#6a994e","#e9b44c","#386641"];for(let i=0;i<7;i++)s+=`<path d="M-10 ${92+i*16} Q 100 ${76+i*22} 210 ${96+i*14} L210 220 L-10 220Z" fill="${c[i%6]}"/>`;s+=`<line x1="72" y1="150" x2="72" y2="58" stroke="#7a5c00" stroke-width="3"/>`;for(let i=0;i<6;i++){s+=`<ellipse cx="65" cy="${66+i*9}" rx="7" ry="3.6" transform="rotate(-35 65 ${66+i*9})" fill="#d4a017"/><ellipse cx="79" cy="${66+i*9}" rx="7" ry="3.6" transform="rotate(35 79 ${66+i*9})" fill="#d4a017"/>`}s+=`<ellipse cx="72" cy="58" rx="3.6" ry="7" fill="#d4a017"/>`;return s},
+village:p=>{let s=`<rect width="200" height="200" fill="#74c69d"/>`;for(let i=0;i<6;i++)s+=`<path d="M0 ${30+i*32} Q 100 ${10+i*32} 200 ${36+i*32}" stroke="#52b788" stroke-width="10" fill="none"/>`;s+=`<path d="M60 200 C 60 150 150 150 140 110 S 70 70 110 20" stroke="#495057" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M60 200 C 60 150 150 150 140 110 S 70 70 110 20" stroke="#f1faee" stroke-width="2.5" stroke-dasharray="7 7" fill="none"/>`;[[44,92],[150,160],[160,60]].forEach(([x,y])=>{s+=`<rect x="${x-9}" y="${y-6}" width="18" height="14" fill="#f1faee"/><polygon points="${x-12},${y-5} ${x},${y-16} ${x+12},${y-5}" fill="#bc4749"/>`});[[34,140],[168,118],[90,58]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="9" fill="#1b4332"/>`});return s},
+gov:p=>{let s="";for(let i=0;i<36;i++)s+=`<ellipse cx="100" cy="100" rx="70" ry="22" transform="rotate(${i*5} 100 100)" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1"/>`;s+=`<circle cx="100" cy="100" r="34" fill="#f1f1f1"/><path d="M84 101 L96 113 L118 88" stroke="#3a2ec4" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;return s},
+clock:p=>{let s=`<rect width="200" height="200" fill="#151518"/>`;for(let i=0;i<100;i++){const a=i/100*Math.PI*2-Math.PI/2,r1=62,r2=i%10?55:50;s+=`<line x1="${100+Math.cos(a)*r1}" y1="${100+Math.sin(a)*r1}" x2="${100+Math.cos(a)*r2}" y2="${100+Math.sin(a)*r2}" stroke="${i<91?"#ff3b5c":"#55505a"}" stroke-width="${i%10?1.6:2.6}"/>`}s+=`<text x="100" y="112" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="40" fill="#fff">100</text><text x="100" y="132" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#a19ca3">DAYS</text>`;return s},
+magnet:p=>{let s="";const r=rnd(5);for(let i=0;i<46;i++){const a=Math.PI*(1.05+r()*.9),d=58+r()*20;s+=`<rect x="${100+Math.cos(a)*d}" y="${120+Math.sin(a)*d*.9}" width="5" height="2.2" transform="rotate(${a*57} ${100+Math.cos(a)*d} ${120+Math.sin(a)*d*.9})" fill="#3d2c2c" opacity=".8"/>`}s+=`<path d="M62 150 L62 106 A38 38 0 0 1 138 106 L138 150 L114 150 L114 106 A14 14 0 0 0 86 106 L86 150Z" fill="#d62828"/><rect x="62" y="136" width="24" height="16" fill="#d9d9d9"/><rect x="114" y="136" width="24" height="16" fill="#d9d9d9"/>`;return s},
+peaks:p=>{let s=`<polygon points="-10,170 55,70 95,130 130,80 210,170" fill="#fff"/><polygon points="55,70 70,100 62,98 52,112 44,95" fill="#dbe9f8"/><polygon points="130,80 150,110 138,106 126,118" fill="#dbe9f8"/><rect y="150" width="200" height="50" fill="#5b8fc9"/>`;const pts=[[38,140],[66,122],[92,128],[118,96],[146,84],[166,52]];s+=`<polyline points="${pts.map(q=>q.join(",")).join(" ")}" fill="none" stroke="#1d4e89" stroke-width="5" stroke-linejoin="round"/>`;pts.forEach(q=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#fff" stroke="#1d4e89" stroke-width="3"/>`);return s},
+steel:p=>{const r=rnd(11);let s=`<path d="M-10 160 Q 60 130 110 150 T 210 140 L210 210 L-10 210Z" fill="#14301f"/>`;for(let i=0;i<16;i++){const x=i*13+r()*6,y=150+r()*16;s+=`<polygon points="${x-7},${y+14} ${x},${y-8} ${x+7},${y+14}" fill="#1f4d2e"/>`}s+=`<defs><linearGradient id="mo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ff5400"/></linearGradient></defs><path d="M96 92 C 104 110 98 130 104 150" stroke="url(#mo)" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M50 52 L120 52 L112 96 L60 96Z" fill="#3b3b3f" transform="rotate(-18 85 74)"/><path d="M58 56 L112 56" stroke="#ff8c42" stroke-width="5" transform="rotate(-18 85 74)"/>`;for(let i=0;i<22;i++)s+=`<circle cx="${80+r()*50}" cy="${120+r()*40}" r="${.8+r()*1.6}" fill="#ffd166"/>`;s+=`<ellipse cx="104" cy="152" rx="22" ry="5" fill="#ff7a00"/>`;return s},
+plane:p=>{let s="";const pet=[["#ffffff",0],["#ffd1e1",-28],["#ffd1e1",28],["#ffa8c5",-54],["#ffa8c5",54]];pet.slice().reverse().forEach(([c,a])=>{s+=`<ellipse cx="100" cy="138" rx="16" ry="44" transform="rotate(${a} 100 172)" fill="${c}" stroke="#c2185b" stroke-opacity=".25"/>`});s+=`<rect y="168" width="200" height="40" fill="#c2185b"/><path d="M40 78 L150 54" stroke="#fff" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><g transform="translate(150 50) rotate(-14)"><path d="M-24 0 L24 -2 L30 0 L24 2Z" fill="#1d1d24"/><path d="M-2 -1 L-12 -20 L-6 -20 L10 -1Z M-2 1 L-12 20 L-6 20 L10 1Z M-22 -1 L-28 -9 L-24 -9 L-16 -1Z M-22 1 L-28 9 L-24 9 L-16 1Z" fill="#1d1d24"/></g>`;return s},
+port:p=>{const r=rnd(21);let s=`<rect y="140" width="200" height="60" fill="#023e5a"/>`;for(let i=0;i<5;i++)s+=`<rect x="${20+i*8}" y="${152+i*9}" width="${140-i*10}" height="1.6" fill="#fff" opacity=".3"/>`;const cs=["#e63946","#fcbf49","#f77f00","#2a9d8f","#e9ecef","#1d3557"];for(let c=0;c<6;c++)for(let row=0;row<3+(c%3);row++){s+=`<rect x="${30+c*24}" y="${132-row*11}" width="22" height="10" fill="${cs[Math.floor(r()*6)]}" stroke="#003049" stroke-width="1"/>`}s+=`<path d="M136 60 L136 140 M170 60 L170 140 M128 62 L196 62 M136 74 L170 62" stroke="#fcbf49" stroke-width="5" fill="none"/><rect x="150" y="62" width="4" height="34" fill="#fcbf49"/>`;return s},
+house:p=>{let s="";const b=[[30,90,26,80],[60,60,30,110],[94,80,24,90],[122,46,30,124],[156,96,26,74]];b.forEach(([x,y,w,h],i)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${i===3?"#16161a":"#2b2340"}"/>`;for(let yy=y+8;yy<y+h-6;yy+=11)for(let xx=x+5;xx<x+w-5;xx+=8)s+=`<rect x="${xx}" y="${yy}" width="4" height="6" fill="${i===3?"#c9b6ff":"#fff"}" opacity="${i===3?.95:.35}"/>`});s+=`<circle cx="137" cy="44" r="15" fill="#0b0b0d" stroke="#c9b6ff" stroke-width="3"/><path d="M130 44 L135 49 L145 38" stroke="#c9b6ff" stroke-width="4" fill="none" stroke-linecap="round"/>`;return s},
+phone:p=>{const r=rnd(33);let s=`<rect x="66" y="34" width="68" height="132" rx="14" fill="#141416" stroke="#ff3b5c" stroke-width="3"/><rect x="72" y="46" width="56" height="108" rx="6" fill="#fff"/>`;const q=7,o=[78,70],u=6.2;for(let i=0;i<q;i++)for(let j=0;j<q;j++){const fin=(i<2&&j<2)||(i>4&&j<2)||(i<2&&j>4);if(fin||r()>.5)s+=`<rect x="${o[0]+i*u}" y="${o[1]+j*u}" width="${u}" height="${u}" fill="#141416"/>`}s+=`<text x="100" y="140" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="16" fill="#ff3b5c">ONE</text>`;return s},
+tunnel:p=>{let s=`<polygon points="-10,150 40,70 80,120 110,60 160,140 210,100 210,210 -10,210" fill="#2f6b5a"/><polygon points="40,70 60,96 48,92 36,104" fill="#dff3ea" opacity=".6"/><path d="M28 150 a16 16 0 0 1 32 0Z" fill="#0f2a3a"/><rect x="18" y="150" width="200" height="8" fill="#e9ecef"/><line x1="140" y1="58" x2="140" y2="166" stroke="#f1f3f5" stroke-width="5"/>`;for(let i=1;i<=5;i++)s+=`<line x1="140" y1="${64+i*3}" x2="${140-i*14}" y2="150" stroke="#f1f3f5" stroke-width="1.3"/><line x1="140" y1="${64+i*3}" x2="${140+i*12}" y2="150" stroke="#f1f3f5" stroke-width="1.3"/>`;s+=`<rect y="166" width="200" height="40" fill="#1f4d41"/>`;return s},
+hills:p=>{let s=`<circle cx="130" cy="74" r="16" fill="#fff3e0"/><path d="M-10 120 Q 40 70 90 112 T 210 96 L210 210 L-10 210Z" fill="#c0576c"/><path d="M-10 146 Q 60 108 120 140 T 210 128 L210 210 L-10 210Z" fill="#8c3557"/><path d="M-10 172 Q 80 146 140 166 T 210 160 L210 210 L-10 210Z" fill="#5b2241"/><path d="M100 210 C 96 170 150 162 120 132 S 70 110 100 88" stroke="#2a1a2e" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M100 210 C 96 170 150 162 120 132 S 70 110 100 88" stroke="#ffe0b8" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/>`;return s}
+};
+function art(p){
+  const bg=p.a?`<rect width="200" height="200" fill="url(#g)"/>`:"";
+  let t=p.tag+"  •  ";while(t.length<64)t+=p.tag+"  •  ";
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="400" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.a?p.a[0]:"#000"}"/><stop offset="1" stop-color="${p.a?p.a[1]:"#000"}"/></linearGradient><clipPath id="c"><circle cx="100" cy="100" r="75"/></clipPath><path id="rp" d="M100,100 m-85,0 a85,85 0 1,1 170,0 a85,85 0 1,1 -170,0"/></defs><circle cx="100" cy="100" r="100" fill="${p.band}"/><g clip-path="url(#c)">${bg}${M[p.m](p)}</g><circle cx="100" cy="100" r="75" fill="none" stroke="${p.txt}" stroke-opacity=".35" stroke-width="1.2"/><text font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="10" fill="${p.txt}"><textPath xlink:href="#rp" href="#rp" textLength="525" lengthAdjust="spacing">${esc(t.slice(0,64))}</textPath></text><circle cx="100" cy="100" r="98" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="3.5"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+P.forEach(p=>p.img=art(p));
+
+/* ---------- DOM ---------- */
+const $=id=>document.getElementById(id);
+const stage=$("stage"),stack=$("stack"),graph=$("graph"),lines=$("lines"),glow=$("glow");
+P.forEach(p=>{
+  const d=document.createElement("div");d.className="disc";d.dataset.id=p.id;
+  d.innerHTML=`<div class="pl b" style="transform:translateZ(-7px)"></div><div class="pl" style="transform:translateZ(-3.5px)"></div><div class="f"><img alt="${esc(p.n)}" src="${p.img}"></div>`;
+  stack.appendChild(d);p.el=d;
+  const n=document.createElement("div");n.className="node";n.dataset.id=p.id;
+  n.innerHTML=`<div class="im"><img alt="${esc(p.n)}" src="${p.img}"></div><span class="lab">${esc(p.n)}</span><span class="exp" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 9h6V3M17 11h-6v6M9 9L3 3M11 11l6 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></span>`;
+  graph.appendChild(n);p.nd=n;p.lab=n.querySelector(".lab");p.cur={x:0,y:0,s:.2,o:0};p.tg={x:0,y:0,s:.2,o:0};
+});
+
+/* filters */
+const F=[["all","All projects"],["t1","Term I · 2014–19"],["t3","Term III · 2024–"]].concat(Object.entries(SEC).map(([k,v])=>[k,v[0],v[1]]));
+$("chips").innerHTML=F.map(([k,l,c])=>`<button class="chip" data-f="${k}" aria-pressed="${k==="all"}">${c?`<i style="background:${c}"></i>`:""}${l}</button>`).join("");
+let flt="all",list=P.slice(),pos=0,tgt=0,vel=0,view="stack",sel=null,auto=null;
+const match=p=>flt==="all"||(flt==="t1"&&p.t.includes(1))||(flt==="t3"&&p.t.includes(3))||p.s===flt;
+function setFilter(f){
+  flt=f;document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===f));
+  const keep=sel;list=P.filter(match);
+  P.forEach(p=>p.el.style.display=match(p)?"":"none");
+  let i=list.findIndex(p=>p===keep);if(i<0)i=0;
+  pos=tgt=i;if(view==="graph")closeGraph();renderIndex();select(list[i]);drawWave();
+}
+$("chips").addEventListener("click",e=>{const b=e.target.closest(".chip");if(b){stopAuto();setFilter(b.dataset.f)}});
+
+/* index */
+function renderIndex(){
+  $("ix").innerHTML=list.map(p=>`<li><button data-id="${p.id}" aria-current="${p===sel}"><img alt="" src="${p.img}"><span class="nm">${esc(p.n)}</span><span class="yr">${esc(p.w)}</span></button></li>`).join("");
+  $("ixCount").textContent=list.length+" shown";
+}
+$("ix").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopAuto();goTo(BY[b.dataset.id]);$("side").classList.remove("open")});
+$("ixBtn").onclick=()=>$("side").classList.add("open");
+$("closeSide").onclick=()=>$("side").classList.remove("open");
+
+/* ---------- selection & detail ---------- */
+function select(p){
+  if(!p||p===sel)return;sel=p;
+  $("bTitle").textContent=p.n;
+  $("bWhen").textContent=p.w;
+  glow.style.background=`radial-gradient(ellipse 60% 45% at 50% 46%, ${SEC[p.s][1]}26, transparent 70%)`;
+  document.querySelectorAll("#ix button").forEach(b=>b.setAttribute("aria-current",b.dataset.id===p.id));
+  const sec=SEC[p.s];
+  $("detail").innerHTML=`<div class="tags"><span class="tag"><i style="background:${sec[1]}"></i>${sec[0]}</span><span class="tag st">${esc(p.st)}</span><span class="tag st">${p.t.map(t=>t===1?"Term I":"Term III").join(" + ")}</span></div>
+<h3 class="disp">${esc(p.n)}</h3><p class="sub">${esc(p.o)}</p>
+<div class="stats">${p.x.map(([v,l])=>`<div><b class="disp">${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+<p>${esc(p.d)}</p>
+<h4>Milestones</h4><ol class="tl">${p.ms.map(([dt,t])=>`<li><time>${fmt(dt)}</time><span class="d ${role(pd(dt))}"></span><span>${esc(t)}</span></li>`).join("")}</ol>
+<div class="lg"><span><i class="d cm"></i>as Chief Minister</span><span><i class="d dy"></i>as Deputy CM</span><span><i class="d"></i>other</span></div>
+<h4>Built or run by</h4><p>${esc(p.by)}</p>
+${p.note?`<h4>Worth knowing</h4><p class="note">${esc(p.note)}</p>`:""}
+<h4>Connected projects</h4><div class="cx">${p.nb.map(id=>`<button data-id="${id}"><img alt="" src="${BY[id].img}">${esc(BY[id].n)}</button>`).join("")}</div>
+<h4>Sources</h4><ol class="srcs">${p.src.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ol>
+<p class="fine">Independent, unofficial compilation. Not affiliated with the Government of Maharashtra or any party.</p>`;
+  wTarget=mIdx(p.k);if(!waveRAF)waveRAF=requestAnimationFrame(waveTick);
+}
+$("detail").addEventListener("click",e=>{const b=e.target.closest(".cx button");if(b){stopAuto();goTo(BY[b.dataset.id])}});
+$("infBtn").onclick=()=>{const d=$("detail");if(innerWidth<760)d.scrollIntoView({behavior:"smooth"});else{d.scrollTop=0;d.focus?.()}};
+
+function goTo(p){
+  if(!list.includes(p)){flt="all";setFilter("all")}
+  if(view==="graph"){focus(p);return}
+  tgt=list.indexOf(p);
+}
+
+/* ---------- stack geometry ---------- */
+let W=0,H=0,D=180,cy=0;
+function measure(){W=stage.clientWidth;H=stage.clientHeight;D=Math.max(130,Math.min(240,W*.5,H*.36));cy=H*.47;
+  P.forEach(p=>{const s=p.el.style;s.width=s.height=D+"px";s.marginLeft=-D/2+"px";s.top=cy-D/2+"px"});
+  stack.style.perspectiveOrigin=`50% ${cy}px`;
+  layoutGraph(true);drawWave();}
+function place(d){const a=Math.abs(d),s=Math.sign(d);let y,an,sc;
+  if(a<1){y=d*D*.62;an=-d*68;sc=1-a*.2}else{const k=a-1;y=s*(D*.62+D*.15*k-D*.003*k*k);an=-s*Math.min(68+k*2.5,82);sc=.8-k*.012}
+  return[y,an,sc,a]}
+function renderStack(){
+  list.forEach((p,i)=>{const d=i-pos;const[y,an,sc,a]=place(d);const st=p.el.style;
+    if(a>11){st.visibility="hidden";return}st.visibility="";
+    st.transform=`translate3d(0,${y.toFixed(1)}px,${(-a*14).toFixed(1)}px) rotateX(${an.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    st.zIndex=1000-Math.round(a*10);st.opacity=a>7?Math.max(0,1-(a-7)/3.5):1;
+    st.setProperty("--sh",Math.min(.62,a*.1).toFixed(3));
+  });
+}
+
+/* ---------- graph ---------- */
+let gc=null,gx=0,gy=0,gvx=0,gvy=0;
+function layoutGraph(snap){
+  if(!gc||view!=="graph")return;
+  const R1=Math.min(W*.4,H*.38,235),R2=Math.min(R1*1.7,Math.max(W,H)*.5),Dc=D*(W<560?.74:.86),first=gc.nb.slice(0,7),seen=new Set([gc.id,...first]);
+  P.forEach(p=>{p.role=0});
+  gc.role=3;gc.tg={x:0,y:+H*.02,s:Dc,o:1};
+  first.forEach((id,i)=>{const p=BY[id],a=-Math.PI/2+i/first.length*Math.PI*2+.3;p.role=1;p.ang=a;
+    const sz=D*(W<560?.3:.34)+D*(hash(id)%5)*.02;p.lab.classList.toggle("up",Math.sin(a)<-.35);p.tg={x:Math.cos(a)*R1,y:Math.sin(a)*R1*.86+H*.02,s:sz,o:1}});
+  const sec=[];first.forEach(id=>BY[id].nb.forEach(j=>{if(!seen.has(j)){seen.add(j);sec.push([j,id])}}));
+  sec.slice(0,10).forEach(([id,par],i)=>{const p=BY[id],a=BY[par].ang+((i%2)?.32:-.32)*(1+(i%3)*.4);p.role=2;p.par=par;
+    p.tg={x:Math.cos(a)*R2,y:Math.sin(a)*R2*.9+H*.02,s:D*.2,o:.38}});
+  P.forEach(p=>{if(!p.role){p.tg={x:p.cur.x*.4,y:p.cur.y*.4,s:D*.1,o:0}}
+    p.nd.classList.toggle("c",p.role===3);
+    p.lab.style.opacity=p.role===1?1:0;
+    p.nd.style.pointerEvents=p.role?"auto":"none";
+    if(snap)p.cur={...p.tg}});
+}
+function openGraph(p){view="graph";stage.classList.add("on-graph");
+  P.forEach(q=>{q.cur={x:0,y:+H*.02,s:D*.5,o:0}});gc=p;layoutGraph(false);gc.cur={x:0,y:+H*.02,s:D,o:1};
+  $("hint").textContent="Tap a disc to follow the thread. Tap the centre to go back.";$("backBtn").hidden=false}
+function closeGraph(){view="stack";stage.classList.remove("on-graph");P.forEach(p=>{p.tg={...p.cur,o:0};p.role=0});pos=tgt=Math.max(0,list.indexOf(gc));$("hint").textContent="Drag or scroll the stack. Tap the front disc to see what it connects to.";$("backBtn").hidden=true}
+function focus(p){gc=p;layoutGraph(false);select(p);const i=list.indexOf(p);if(i>=0)pos=tgt=i}
+$("backBtn").onclick=()=>{stopAuto();closeGraph()};
+function renderGraph(t,f){
+  P.forEach(p=>{const c=p.cur,g=p.tg;c.x+=(g.x-c.x)*f;c.y+=(g.y-c.y)*f;c.s+=(g.s-c.s)*f;c.o+=(g.o-c.o)*f;
+    const fl=p.role===1||p.role===2?Math.sin(t*.0009+hash(p.id)%10)*4:0;
+    const x=W/2+c.x+gx,y=cy+c.y+gy+fl;p.sx=x;p.sy=y;
+    const st=p.nd.style;st.width=st.height=D+"px";st.transform=`translate(${(x-D/2).toFixed(1)}px,${(y-D/2).toFixed(1)}px) scale(${(c.s/D).toFixed(3)})`;st.opacity=c.o.toFixed(3);st.zIndex=p.role===3?30:p.role===1?20:10;
+    if(p.role===1){const sc=Math.max(c.s,1)/D,dx=Math.max(62,Math.min(W-62,x))-x;p.lab.style.transform=`translateX(calc(-50% + ${(dx/sc).toFixed(1)}px)) scale(${(1/sc).toFixed(3)})`}
+  });
+  let s="";const C=gc;if(!C)return;
+  P.forEach(p=>{if(p.role===1||p.role===2){const a=p.role===1?C:BY[p.par];const dx=p.sx-a.sx,dy=p.sy-a.sy,L=Math.hypot(dx,dy)||1;const r1=a.cur.s/2+3,r2=p.cur.s/2+3;if(L>r1+r2)s+=`<line x1="${(a.sx+dx/L*r1).toFixed(1)}" y1="${(a.sy+dy/L*r1).toFixed(1)}" x2="${(p.sx-dx/L*r2).toFixed(1)}" y2="${(p.sy-dy/L*r2).toFixed(1)}" stroke="#fff" stroke-opacity="${(p.role===1?.32:.12)*Math.min(a.cur.o,p.cur.o)}" stroke-width="${p.role===1?1.6:1}"/>`}});
+  lines.innerHTML=s;
+}
+
+/* ---------- pointer ---------- */
+let dn=null;
+stage.addEventListener("pointerdown",e=>{if(e.button)return;stopAuto();dn={x:e.clientX,y:e.clientY,t:performance.now(),p:pos,gx,gy,tg:e.target,ly:e.clientY,lt:performance.now(),v:0,moved:false};stage.setPointerCapture(e.pointerId);stage.classList.add("drag")});
+stage.addEventListener("pointermove",e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;if(Math.hypot(dx,dy)>6)dn.moved=true;if(!dn.moved)return;
+  if(view==="stack"){const n=performance.now();dn.v=(e.clientY-dn.ly)/Math.max(1,n-dn.lt);dn.ly=e.clientY;dn.lt=n;pos=tgt=Math.max(-.4,Math.min(list.length-.6,dn.p-dy/(D*.42)))}
+  else{gx=dn.gx+dx;gy=dn.gy+dy}});
+function up(e){if(!dn)return;stage.classList.remove("drag");const d=dn;dn=null;
+  if(!d.moved){
+    if(view==="stack"){const el=d.tg.closest&&d.tg.closest(".disc");if(el){const p=BY[el.dataset.id],i=list.indexOf(p);if(i===Math.round(pos))openGraph(p);else tgt=i}else{const p=list[Math.round(pos)];const r=stage.getBoundingClientRect();if(Math.abs(e.clientY-r.top-cy)<D*.5&&Math.abs(e.clientX-r.left-W/2)<D*.5)openGraph(p)}}
+    else{const el=d.tg.closest&&d.tg.closest(".node");if(el){const p=BY[el.dataset.id];if(p===gc)closeGraph();else if(p.role)focus(p)}}
+    return}
+  if(view==="stack"){tgt=Math.round(Math.max(0,Math.min(list.length-1,pos-d.v*1000/(D*.42)*.18)))}
+}
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+let wt=0;stage.addEventListener("wheel",e=>{e.preventDefault();stopAuto();if(view!=="stack")return;tgt=Math.max(0,Math.min(list.length-1,tgt+e.deltaY/110));clearTimeout(wt);wt=setTimeout(()=>{tgt=Math.round(tgt)},140)},{passive:false});
+document.addEventListener("keydown",e=>{
+  if($("ov").classList.contains("open")){if(e.key==="Escape")closeOv();return}
+  if(e.target.closest&&e.target.closest("input,textarea"))return;
+  const step=k=>{stopAuto();if(view==="stack")tgt=Math.max(0,Math.min(list.length-1,Math.round(tgt)+k));else{const i=list.indexOf(gc);focus(list[(i+k+list.length)%list.length])}};
+  if(e.key==="ArrowDown"||e.key==="ArrowRight"){step(1);e.preventDefault()}
+  else if(e.key==="ArrowUp"||e.key==="ArrowLeft"){step(-1);e.preventDefault()}
+  else if(e.key==="Enter"&&document.activeElement===stage){view==="stack"?openGraph(list[Math.round(pos)]):closeGraph()}
+  else if(e.key==="Escape"){if(view==="graph")closeGraph();$("side").classList.remove("open")}
+});
+
+/* ---------- timeline waveform ---------- */
+const T0=new Date(2014,9,1),NM=(now.getFullYear()-2014)*12+now.getMonth()-9+1;
+const mIdx=k=>{const d=pd(k);return Math.max(0,Math.min(NM-1,(d.getFullYear()-2014)*12+d.getMonth()-9))};
+const mDate=i=>new Date(2014,9+i,15);
+const HT=[];{const r=rnd(77);const bumps=[];P.forEach(p=>p.ms.forEach(([d])=>bumps.push(mIdx(d))));
+  for(let i=0;i<NM;i++){let h=.16+r()*.16;bumps.forEach(b=>{h+=.42*Math.exp(-((i-b)**2)/3.2)});const rl=role(mDate(i));if(rl!=="cm")h*=.6;HT.push(Math.min(1,h))}}
+const cv=$("wave");let wPos=0,wTarget=0,waveRAF=0;
+function drawWave(){
+  const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(r.width*dpr)){cv.width=Math.round(r.width*dpr);cv.height=Math.round(44*dpr)}
+  const x=cv.getContext("2d");x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,44);
+  const bw=r.width/NM,gap=bw>3?1:.5;
+  for(let i=0;i<NM;i++){const rl=role(mDate(i)),h=Math.max(2,HT[i]*36);
+    x.fillStyle=rl==="cm"?(i<=wPos?"#ffffff":"rgba(255,255,255,.4)"):rl==="dy"?"rgba(255,255,255,.2)":"rgba(255,255,255,.1)";
+    x.fillRect(i*bw,(40-h)/2,Math.max(1,bw-gap),h)}
+  list.forEach(p=>{const i=mIdx(p.k);x.fillStyle=SEC[p.s][1];x.fillRect(i*bw+bw/2-1.5,41,3,3)});
+  const px=(wPos+.5)*bw;x.fillStyle="#ff3b5c";x.fillRect(px-1,0,2,40);x.beginPath();x.arc(px,3,3.5,0,7);x.fill();
+}
+function waveTick(){wPos+=(wTarget-wPos)*.18;if(Math.abs(wTarget-wPos)<.01)wPos=wTarget;drawWave();waveRAF=wPos===wTarget?0:requestAnimationFrame(waveTick)}
+{const seg=[[new Date(2014,9,31),new Date(2019,10,12),"Term I","cm"],[new Date(2022,5,30),new Date(2024,11,5),"Dy CM","dy"],[new Date(2024,11,5),now,"Term III","cm"]];
+ const fx=d=>((d.getFullYear()-2014)*12+d.getMonth()-9+d.getDate()/31)/NM*100;
+ $("wbox").insertAdjacentHTML("beforeend",seg.map(([a,b,l,c])=>`<span class="seg ${c}" style="left:${fx(a).toFixed(2)}%;width:${(fx(b)-fx(a)).toFixed(2)}%">${l}</span>`).join(""));}
+let scrub=false;
+function scrubAt(e){const r=cv.getBoundingClientRect();const i=(e.clientX-r.left)/r.width*NM;let best=null,bd=1e9;list.forEach(p=>{const d=Math.abs(mIdx(p.k)-i);if(d<bd){bd=d;best=p}});if(best)goTo(best)}
+cv.addEventListener("pointerdown",e=>{stopAuto();scrub=true;cv.setPointerCapture(e.pointerId);scrubAt(e)});
+cv.addEventListener("pointermove",e=>{if(scrub)scrubAt(e)});
+cv.addEventListener("pointerup",()=>scrub=false);
+
+/* ---------- autoplay ---------- */
+const ICP='<path d="M5 3.5v11l9-5.5z" fill="#fff"/>',ICS='<rect x="4" y="3.5" width="3.5" height="11" fill="#fff"/><rect x="10.5" y="3.5" width="3.5" height="11" fill="#fff"/>';
+function stopAuto(){if(auto){clearInterval(auto);auto=null;$("playIco").innerHTML=ICP;$("play").setAttribute("aria-label","Play through projects")}}
+$("play").onclick=()=>{if(auto){stopAuto();return}
+  const adv=()=>{if(view==="stack")tgt=(Math.round(tgt)+1)%list.length;else{const i=list.indexOf(gc);focus(list[(i+1)%list.length])}};
+  adv();auto=setInterval(adv,2600);$("playIco").innerHTML=ICS;$("play").setAttribute("aria-label","Pause")};
+
+/* ---------- sources overlay ---------- */
+$("ovList").innerHTML=P.map(p=>`<h3>${esc(p.n)}</h3><ol class="srcs">${p.src.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a></li>`).join("")}</ol>`).join("")+`<h3>Terms in office</h3><ol class="srcs"><li><a href="https://www.deccanherald.com/india/maharashtra/devendra-fadnavis-crosses-key-political-milestone-becomes-third-longest-serving-chief-minister-of-maharashtra-4071997" target="_blank" rel="noopener">Deccan Herald</a></li><li><a href="https://www.oneindia.com/list-of-chief-ministers-of-maharashtra/" target="_blank" rel="noopener">OneIndia, list of chief ministers</a></li></ol>`;
+const closeOv=()=>$("ov").classList.remove("open");
+$("srcBtn").onclick=()=>{$("ov").classList.add("open");$("ovX").focus()};
+$("ovX").onclick=closeOv;$("ov").addEventListener("click",e=>{if(e.target.id==="ov")closeOv()});
+
+/* ---------- loop ---------- */
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let last=performance.now();
+function loop(t){const dt=Math.min(64,t-last);last=t;const f=RM?1:1-Math.pow(1-.16,dt/16.7);
+  if(view==="stack"){if(!dn)pos+=(tgt-pos)*f;if(Math.abs(tgt-pos)<.0005)pos=tgt;renderStack();const p=list[Math.max(0,Math.min(list.length-1,Math.round(pos)))];select(p)}
+  if(view==="graph"||P.some(p=>p.cur.o>.01)){if(!dn){gx*=1-f*.35;gy*=1-f*.35}renderGraph(t,f)}
+  requestAnimationFrame(loop)}
+const ro=new ResizeObserver(measure);ro.observe(stage);
+renderIndex();measure();{const i=Math.max(0,list.indexOf(BY.samruddhi));pos=tgt=i;select(list[i])}wPos=wTarget;drawWave();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
